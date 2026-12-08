@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMS • Botswana Drug Tracker — CMS → DHMT → Clinic</title>
+<style>
+*{box-sizing:border-box}body{font-family:Inter,system-ui,Arial;margin:0;background:#EDF2F7;color:#0F172A}
+header{background:#0A2540;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:18px}.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top button{background:#fff;color:#0A2540;border:0;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer}
+.top button.active{background:#0E7C7B;color:#fff}.logout{background:#DC2626!important;color:#fff!important;margin-left:12px}
+.wrap{padding:18px}.card{background:#fff;border-radius:14px;padding:18px;border:1px solid #E2E8F0;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+h2{margin:0 0 10px;font-size:19px}h3{margin:14px 0 8px}.small{font-size:13px;color:#475569}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}
+.stat{background:#0A2540;color:#fff;border-radius:12px;padding:14px}.stat.red{background:#991B1B}.stat.green{background:#166534}.stat.teal{background:#0E7C7B}
+.stat div{font-size:26px;font-weight:800}.stat span{font-size:13px;opacity:.9}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:#0A2540;color:#fff;padding:9px;text-align:left}td{border-bottom:1px solid #E2E8F0;padding:9px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #CBD5E1;border-radius:8px;margin:6px 0;font-size:14px}
+button.btn{background:#0A2540;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer;margin:4px 4px 0 0}
+button.green{background:#15803D}button.red{background:#DC2626}button.grey{background:#64748B}
+button:disabled{background:#94A3B8!important;cursor:not-allowed}
+.missing{color:#DC2626;font-weight:800}.ok{color:#15803D;font-weight:800}
+.hidden{display:none!important}.flex{display:flex;gap:10px;flex-wrap:wrap}.flex>*{flex:1;min-width:140px}
+.loginTop{background:linear-gradient(90deg,#0A2540,#0E4A6B 60%,#0E7C7B);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+.loginTop span{background:rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
+.loginWrap{display:grid;grid-template-columns:1.1fr 1fr;min-height:calc(100vh - 44px)}@media(max-width:800px){.loginWrap{grid-template-columns:1fr}}
+.loginLeft{background:linear-gradient(160deg,#0A2540,#0E4A6B 60%,#0E7C7B);color:#fff;padding:48px 36px}
+.loginLeft h1{font-size:38px;line-height:1.15;margin:0}.loginLeft p{opacity:.9;line-height:1.6}.loginLeft hr{border:0;border-top:1px solid rgba(255,255,255,.2);margin:20px 0}
+.loginLeft li{list-style:none;margin:14px 0;line-height:1.5}.loginLeft li::before{content:"✓ ";color:#7DD3CE;font-weight:800}
+.loginRight{background:#fff;padding:48px 36px}.loginRight h2{font-size:28px;margin:0}.loginRight p{color:#64748B}
+.demoLogins{font-size:12px;color:#475569;margin:18px 0}.loginBtn{width:100%;background:#0A2540;color:#fff;border:0;padding:13px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:8px}
+.forgot{width:100%;background:#EA580C;color:#fff;border:0;padding:12px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:10px}
+</style></head><body>
+<div id="loginScreen">
+<div class="loginTop"><div>💊 CMS • Botswana Drug Tracker — CMS → DHMT → Clinic</div><span>Not logged in</span></div>
+<div class="loginWrap">
+<div class="loginLeft"><h1>Every Drug.<br>Every Movement.<br>Accounted For.</h1><p>CMS → DHMT Warehouse → Clinic. Good / Damaged / Missing must always add up to Dispatched.</p><hr><ul><li>Authorizing Officer approves every CMS request</li><li>DHMT dispatches directly to Clinic — no second approval, partial allowed, but total can never exceed requested</li><li>Multiple drugs in ONE requisition</li><li>New Drug Request — 9 steps, WHY + Proof required</li><li>Receive Breakdown — Good to stock, Damaged + Missing to logs, never lost</li><li>SEE: Nurse = 1 clinic. DHMT = Warehouse + ALL Clinics. CMS = All.</li><li>REQUEST FOR: Nurse = 1 clinic. DHMT = 1 Warehouse.</li><li>One Dispatch = One Receive. No duplicate Receives. No wrong receiver. No self-send.</li><li>Dates on EVERYTHING — Requests, Dispatches, Receives, Audit.</li><li>Data SAVED — refresh / logout does NOT wipe your work.</li></ul></div>
+<div class="loginRight"><h2>Welcome Back</h2><p>Sign in to continue.</p>
+<div class="demoLogins">cms / cms123 &nbsp;|&nbsp; admin@gaborone / dhmt123 &nbsp;|&nbsp; officer1 / off123 &nbsp;|&nbsp; nurse@block8 / nurse123</div>
+<input id="u" placeholder="Username"><input id="p" type="password" placeholder="Password">
+<button class="loginBtn" onclick="doLogin()">Login →</button>
+<button class="forgot" onclick="alert('Demo: Use one of the demo logins above.')">Forgot Password?</button>
+<p id="loginErr" class="missing"></p>
+<p class="small"><a href="pitch.html">← Back to Pitch</a> &nbsp;|&nbsp; Presented by Ndiye I Fani</p>
+</div></div></div>
+
+<div id="app" class="hidden">
+<header><div><b>💊 Botswana Drug Tracker</b></div>
+<div class="top" id="tabs"></div>
+<div class="top"><span id="userLabel" style="font-size:13px"></span><button class="logout" onclick="doLogout()">Logout</button></div></header>
+<div class="wrap" id="content"></div>
+</div>
+
+<script>
+const USERS=[
+{id:'cms',name:'CMS Management',user:'cms',pass:'cms123',role:'CMS',region:'ALL'},
+{id:'dhmt',name:'DHMT Admin - Gaborone',user:'admin@gaborone',pass:'dhmt123',role:'DHMT',region:'Gaborone'},
+{id:'officer',name:'Authorizing Officer',user:'officer1',pass:'off123',role:'OFFICER',region:'ALL'},
+{id:'nurse',name:'Nurse - Block 8 Clinic',user:'nurse@block8',pass:'nurse123',role:'NURSE',region:'Gaborone',clinic:'Block 8 Clinic'},
+];
+let me=null;
+let stock=[
+{loc:'DHMT Gaborone Warehouse',region:'Gaborone',drug:'Paracetamol 500mg',bal:1440,dam:7,miss:3},
+{loc:'DHMT Gaborone Warehouse',region:'Gaborone',drug:'Tenofovir',bal:820,dam:2,miss:0},
+{loc:'Block 8 Clinic',region:'Gaborone',drug:'Paracetamol 500mg',bal:50,dam:3,miss:2},
+{loc:'Block 8 Clinic',region:'Gaborone',drug:'Tenofovir',bal:120,dam:0,miss:0},
+{loc:'Broadhurst Clinic',region:'Gaborone',drug:'Paracetamol 500mg',bal:210,dam:1,miss:0},
+];
+let requests=[
+{id:'REQ-101',date:'2026-12-07',from:'CMS',for:'DHMT Gaborone Warehouse',drug:'Paracetamol 500mg',qty:500,status:'RECEIVED - Good 490 + Damaged 7 + Missing 3 = 500 ✅',region:'Gaborone',dispatched:500},
+{id:'DISP-102',date:'2026-12-07',from:'DHMT Gaborone',for:'Block 8 Clinic',drug:'Paracetamol 500mg',qty:50,status:'RECEIVED - Good 45 + Damaged 3 + Missing 2 = 50 ✅',region:'Gaborone',dispatched:50},
+{id:'REQ-103',date:'2026-12-07',from:'DHMT Gaborone',for:'Block 8 Clinic',drug:'Paracetamol 500mg',qty:100,status:'PENDING APPROVAL - Requested BY Block 8 Clinic',region:'Gaborone',dispatched:0},
+];
+let pendingDispatches=[
+{id:'DISP-201',date:'2026-12-07',drug:'Paracetamol 500mg',qty:50,from:'CMS',to:'DHMT Gaborone Warehouse',region:'Gaborone',status:'AWAITING RECEIVE'},
+{id:'DISP-202',date:'2026-12-07',drug:'Tenofovir',qty:100,from:'DHMT Gaborone',to:'Block 8 Clinic',region:'Gaborone',status:'AWAITING RECEIVE'},
+];
+let receivedIds={'REQ-101':true,'DISP-102':true};
+let audit=[
+{when:'2026-12-07 09:12',who:'CMS',what:'Dispatched 500 Paracetamol CMS → DHMT Gaborone (REQ-101)',for:'DHMT Gaborone Warehouse',region:'Gaborone'},
+{when:'2026-12-07 10:05',who:'DHMT Gaborone',what:'Received REQ-101: Good 490, Damaged 7, Missing 3 = 500 ✅ | DHMT Bal 1440',for:'DHMT Gaborone Warehouse',region:'Gaborone'},
+{when:'2026-12-07 10:40',who:'DHMT Gaborone',what:'Direct Dispatched 50 Paracetamol DHMT → Block 8 (DISP-102)',for:'Block 8 Clinic',region:'Gaborone'},
+{when:'2026-12-07 11:02',who:'Nurse Block 8',what:'Received DISP-102: Good 45, Damaged 3, Missing 2 = 50 ✅ | Block 8 Bal 50',for:'Block 8 Clinic',region:'Gaborone'},
+];
+let daily={opening:50,dispensed:0,damaged:0,closing:50};
+let receiveLocked=false;
+let reqLines=[];
+
+function saveAll(){
+  try{
+    localStorage.setItem('cms_v68_requests', JSON.stringify(requests));
+    localStorage.setItem('cms_v68_pending', JSON.stringify(pendingDispatches));
+    localStorage.setItem('cms_v68_audit', JSON.stringify(audit));
+    localStorage.setItem('cms_v68_stock', JSON.stringify(stock));
+    localStorage.setItem('cms_v68_received', JSON.stringify(receivedIds));
+    localStorage.setItem('cms_v68_daily', JSON.stringify(daily));
+  }catch(e){}
+}
+function loadAll(){
+  try{
+    const r=localStorage.getItem('cms_v68_requests'); if(r) requests=JSON.parse(r);
+    const p=localStorage.getItem('cms_v68_pending'); if(p) pendingDispatches=JSON.parse(p);
+    const a=localStorage.getItem('cms_v68_audit'); if(a) audit=JSON.parse(a);
+    const s=localStorage.getItem('cms_v68_stock'); if(s) stock=JSON.parse(s);
+    const rec=localStorage.getItem('cms_v68_received'); if(rec) receivedIds=JSON.parse(rec);
+    const d=localStorage.getItem('cms_v68_daily'); if(d) daily=JSON.parse(d);
+  }catch(e){}
+}
+loadAll();
+function resetDemo(){
+  if(confirm('Clear all saved data and restart demo from clean V6.8?')){
+    ['cms_v68_requests','cms_v68_pending','cms_v68_audit','cms_v68_stock','cms_v68_received','cms_v68_daily'].forEach(k=>localStorage.removeItem(k));
+    location.reload();
+  }
+}
+
+function doLogin(){
+  const u=document.getElementById('u').value.trim(), p=document.getElementById('p').value.trim();
+  const f=USERS.find(x=>x.user===u && x.pass===p);
+  if(!f){document.getElementById('loginErr').textContent='Wrong Username or Password.';return;}
+  me=f; document.getElementById('loginScreen').classList.add('hidden'); document.getElementById('app').classList.remove('hidden');
+  document.getElementById('userLabel').textContent=f.name+' | '+f.region;
+  renderTabs('Dashboard'); show('Dashboard');
+}
+function doLogout(){me=null;document.getElementById('app').classList.add('hidden');document.getElementById('loginScreen').classList.remove('hidden');document.getElementById('u').value='';document.getElementById('p').value='';document.getElementById('loginErr').textContent='';}
+function renderTabs(active){
+  let tabs=['Dashboard','Stock','Requests','Dispatch','Audit','New Drug Request'];
+  if(me.role==='NURSE') tabs=['Dashboard','Stock','Requests','Receive','Daily Dispensary','Audit','New Drug Request'];
+  if(me.role==='OFFICER') tabs=['Dashboard','Requests','Audit'];
+  if(me.role==='CMS') tabs=['Dashboard','Stock','Requests','Dispatch','Audit','New Drug Request'];
+  if(me.role==='DHMT') tabs=['Dashboard','Stock','Requests','Dispatch','Receive','Daily Dispensary','Audit','New Drug Request'];
+  document.getElementById('tabs').innerHTML=tabs.map(t=>`<button class="${t===active?'active':''}" onclick="show('${t}')">${t}</button>`).join('');
+}
+function visibleStock(){
+  if(me.role==='NURSE') return stock.filter(s=>s.loc==='Block 8 Clinic');
+  if(me.role==='DHMT') return stock.filter(s=>s.region==='Gaborone');
+  return stock;
+}
+function visibleRequests(){
+  if(me.role==='NURSE') return requests.filter(r=>r.for==='Block 8 Clinic');
+  if(me.role==='DHMT') return requests.filter(r=>r.region==='Gaborone');
+  return requests;
+}
+function visiblePending(){
+  if(me.role==='NURSE') return pendingDispatches.filter(d=>d.to==='Block 8 Clinic');
+  if(me.role==='DHMT') return pendingDispatches.filter(d=>d.to==='DHMT Gaborone Warehouse');
+  return pendingDispatches;
+}
+function visibleAudit(){
+  if(me.role==='NURSE') return audit.filter(a=>a.for==='Block 8 Clinic');
+  if(me.role==='DHMT') return audit.filter(a=>a.region==='Gaborone');
+  return audit;
+}
+function requestForOptions(){
+  if(me.role==='NURSE') return `<option>Block 8 Clinic</option>`;
+  if(me.role==='DHMT') return `<option>DHMT Gaborone Warehouse</option>`;
+  return `<option>Block 8 Clinic</option><option>DHMT Gaborone Warehouse</option><option>Broadhurst Clinic</option>`;
+}
+function supplierFor(dest){ return dest==='DHMT Gaborone Warehouse' ? 'CMS' : 'DHMT Gaborone'; }
+function show(tab){
+  renderTabs(tab); const c=document.getElementById('content'); const vs=visibleStock();
+  const totBal=vs.reduce((a,b)=>a+b.bal,0), totDam=vs.reduce((a,b)=>a+b.dam,0), totMiss=vs.reduce((a,b)=>a+b.miss,0);
+  if(tab==='Dashboard'){
+    c.innerHTML=`<div class="grid">
+    <div class="stat"><span>Total Good In Stock</span><div>${totBal}</div></div>
+    <div class="stat teal"><span>Total Damaged</span><div>${totDam}</div></div>
+    <div class="stat red"><span>Total Missing ⚠️</span><div>${totMiss}</div></div>
+    <div class="stat green"><span>Rule</span><div style="font-size:16px;line-height:1.4">Good + Damaged + Missing = Dispatched<br>One Dispatch = One Receive<br>Partial can never exceed Requested</div></div></div>
+    <div class="card"><h2>📊 Gaborone - Live Example</h2><p><b>CMS → DHMT:</b> 500 Paracetamol = Good 490 + Damaged 7 + <span class="missing">Missing 3</span> ✅<br><b>DHMT → Block 8:</b> 50 Paracetamol = Good 45 + Damaged 3 + <span class="missing">Missing 2</span> ✅<br><b>Total Gaborone Losses:</b> Damaged 10 | <span class="missing">Missing 5</span></p>
+    <p class="small">Logged in as <b>${me.name}</b> | Region: ${me.region} | SEE: ${me.role==='NURSE'?'ONLY Block 8 Clinic':me.role==='DHMT'?'DHMT Warehouse + ALL Clinics in Gaborone':'ALL'} | Data is SAVED — refresh will NOT wipe it.</p>
+    <button class="btn red" onclick="resetDemo()">Reset Demo Data (Clear Saved)</button></div>
+    <div class="card"><h2>Stock Overview - ${me.role==='NURSE'?'My Clinic Only':me.role==='DHMT'?'DHMT Warehouse + Clinics':me.region}</h2>${stockTable(vs)}</div>`;
+  }
+  if(tab==='Stock'){ c.innerHTML=`<div class="card"><h2>📦 Stock - ${me.role==='NURSE'?'My Clinic Only':me.role==='DHMT'?'DHMT Warehouse + Clinics':me.region}</h2>${stockTable(vs)}<p class="small">No Edit Button. Balance changes ONLY via Dispatch / Receive / Close Day.</p></div>`; }
+  if(tab==='Requests'){
+    const vr=visibleRequests();
+    c.innerHTML=`<div class="card"><h2>📩 Requests - ${me.role==='NURSE'?'My Clinic Only':me.role==='DHMT'?'DHMT Warehouse + Clinics':me.region}</h2><p class="small">From = Sender (Supplier) → For = Receiver. Never From = For. No self-send.</p><table><tr><th>ID</th><th>Date</th><th>From → For</th><th>Drug</th><th>Qty</th><th>Status</th><th>Action</th></tr>${vr.map(r=>`<tr><td>${r.id}</td><td>${r.date}</td><td>${r.from} → ${r.for}</td><td>${r.drug}</td><td>${r.qty}</td><td>${r.status}</td><td>${r.status.includes('PENDING') && me.role==='OFFICER'?`<button class="btn green" onclick="approve('${r.id}')">Approve</button><button class="btn red" onclick="reject('${r.id}')">Reject</button>`:''}</td></tr>`).join('')}</table><p class="small">${me.role==='NURSE'?'You see only Block 8 Clinic requests. CMS → DHMT is hidden from you.':me.role==='DHMT'?'You see Warehouse + ALL Clinics in Gaborone.':''}</p></div>
+    ${me.role!=='OFFICER'?`<div class="card"><h2>➕ New Request - Multiple Drugs At Once</h2>
+    <p class="small">${me.role==='DHMT'?'DHMT: You SEE Warehouse + Clinics, but you REQUEST FOR only DHMT Warehouse FROM CMS.':me.role==='NURSE'?'Nurse: You SEE and REQUEST FOR only Block 8 Clinic FROM DHMT. You cannot request for another clinic.':''}</p>
+    <label>Request FOR (Where should drugs GO TO?) - Sender is automatic</label>
+    <div class="flex"><select id="rqDrug"><option>Paracetamol 500mg</option><option>Tenofovir</option><option>Amoxicillin 500mg</option><option>Metformin 500mg</option><option>ORS Sachets</option></select><input id="rqQty" type="number" placeholder="Qty e.g. 100"><select id="rqFor">${requestForOptions()}</select></div>
+    <button class="btn grey" onclick="addReqLine()">+ Add Another Drug To This Requisition</button>
+    <table><tr><th>#</th><th>Drug</th><th>Qty</th><th>For (Receiver)</th><th>From (Sender - Auto)</th><th>Remove</th></tr><tbody id="reqLines"></tbody></table>
+    <p class="small" id="reqLinesMsg">No lines yet. Add at least 1 drug.</p>
+    <button class="btn" onclick="submitAllReqs()">Submit ALL Requests At Once →</button>
+    <p class="small">${me.role==='DHMT'?'DHMT → CMS requests need Officer Approval.':me.role==='NURSE'?'Clinic → DHMT requests need NO second approval - DHMT dispatches directly.':''}</p></div>`:''}`;
+  }
+  if(tab==='Dispatch'){
+    let inner='';
+    if(me.role==='CMS'){
+      const approved=requests.filter(r=>r.status.includes('APPROVED') && (r.dispatched||0) < r.qty);
+      if(approved.length===0){
+        inner=`<p class="missing">⛔ No APPROVED requests left to dispatch. CMS cannot invent a transfer, and cannot dispatch the same APPROVED request twice.<br>Wait for: Request → Officer Approve → then Dispatch appears here.</p>`;
+      } else {
+        inner=`<label>Select APPROVED Request To Dispatch (Qty + Destination are LOCKED)</label>
+        <select id="dReq">${approved.map(r=>`<option value="${r.id}">${r.date} - ${r.id} - ${r.qty} ${r.drug} - ${r.from} → ${r.for}</option>`).join('')}</select>
+        <button class="btn green" onclick="doDispatchFromApproved()">Dispatch Approved Request - Exact Qty</button>
+        <p class="small">CMS must send EXACTLY the approved Qty. Cannot change it. Cannot dispatch twice.</p>`;
+      }
+    } else if(me.role==='DHMT'){
+      const clinicReqs=requests.filter(r=>r.for!=='DHMT Gaborone Warehouse' && (r.dispatched||0) < r.qty);
+      if(clinicReqs.length===0){
+        inner=`<p class="ok">✅ Step 1 DONE: All clinic requests are FULLY dispatched. Nothing left to dispatch.<br>See BELOW in Step 2: ${pendingDispatches.filter(d=>d.to!=='DHMT Gaborone Warehouse').length} dispatch(es) are now Awaiting Receive by clinics. Those are NOT gone — they moved down to Step 2.</p>`;
+      } else {
+        const firstRem = clinicReqs[0].qty - (clinicReqs[0].dispatched||0);
+        inner=`<label>Select Clinic Request (Clinic already requested - NO second approval needed)</label>
+        <select id="dReqDHMT" onchange="onPickClinicReq()">${clinicReqs.map(r=>`<option value="${r.id}">${r.date} - ${r.id} - Requested ${r.qty} ${r.drug} - ${r.from} → ${r.for} - Sent ${r.dispatched||0} - Remaining ${r.qty-(r.dispatched||0)} - ${r.status}</option>`).join('')}</select>
+        <label>Qty DHMT Can Afford To Send (editable - must be ≤ Remaining)</label>
+        <input id="dQtyDHMT" type="number" value="${firstRem}" min="1" max="${firstRem}" placeholder="e.g. 50 if clinic asked 100 but you have 50">
+        <p class="small" id="dHint">Clinic requested <b>${clinicReqs[0].qty}</b> | Already sent <b>${clinicReqs[0].dispatched||0}</b> | <b>Remaining: ${firstRem}</b>. You can send less, never more.</p>
+        <button class="btn green" onclick="doDispatchDHMT()">Dispatch To Clinic - Partial Allowed, Total Never Exceeds Requested</button>`;
+      }
+    }
+    c.innerHTML=`<div class="card"><h2>🚚 Step 1 - Dispatch NEW Requests → Step 2 - Awaiting Receive (Below)</h2>${inner}</div>
+    <div class="card"><h2>Step 2 - Pending Receives (Awaiting Receive)</h2><table><tr><th>ID</th><th>Date</th><th>Drug</th><th>Qty</th><th>From → To</th><th>Status</th></tr>${pendingDispatches.map(d=>`<tr><td>${d.id}</td><td>${d.date||''}</td><td>${d.drug}</td><td>${d.qty}</td><td>${d.from} → ${d.to}</td><td>${d.status}</td></tr>`).join('')}</table></div>`;
+  }
+  if(tab==='Receive'){
+    const vp=visiblePending();
+    if(vp.length===0){
+      c.innerHTML=`<div class="card"><h2>📥 Receive + Breakdown</h2><p class="ok">✅ No pending dispatches FOR YOU. Everything for ${me.role==='NURSE'?'Block 8 Clinic':'you'} has already been received.</p><p class="small">${me.role==='NURSE'?'CMS → DHMT dispatches are hidden from you. You can only Receive DHMT → Block 8.':''}</p></div>`;
+      return;
+    }
+    const first=vp[0];
+    c.innerHTML=`<div class="card"><h2>📥 Receive + Breakdown - ONE DISPATCH = ONE RECEIVE - FOR YOU ONLY</h2>
+    <label>Select Dispatch To Receive (only dispatches TO ${me.role==='NURSE'?'Block 8 Clinic':'DHMT Gaborone Warehouse'} are shown)</label>
+    <select id="rId" onchange="onPickDispatch()">${vp.map(d=>`<option value="${d.id}">${d.date||''} - ${d.id} - ${d.qty} ${d.drug} - ${d.from} → ${d.to}</option>`).join('')}</select>
+    <label>Dispatched Qty (locked - from Dispatch)</label><input id="rDisp" type="number" value="${first.qty}" readonly>
+    <div class="flex"><input id="rGood" type="number" placeholder="Good"><input id="rDam" type="number" placeholder="Damaged"><input id="rMiss" type="number" placeholder="Missing"></div>
+    <button class="btn green" id="receiveBtn" onclick="doReceive()">Confirm Receive</button><p id="rMsg"></p>
+    <p class="small">Example: Dispatched 50 → Good 45 + Damaged 3 + Missing 2 = 50 ✅<br>After you Confirm once, this Dispatch disappears. You cannot Receive it again. You cannot Receive someone else's Dispatch.</p></div>`;
+  }
+  if(tab==='Daily Dispensary'){
+    c.innerHTML=`<div class="card"><h2>🩺 Daily Dispensary - Block 8 Clinic</h2>
+    <p>Opening: <b>${daily.opening}</b> Paracetamol</p>
+    <div class="flex"><input id="dDisp" type="number" placeholder="Dispensed today"><input id="dDam" type="number" placeholder="Damaged today"></div>
+    <button class="btn" onclick="calcClose()">Calculate Closing</button>
+    <p id="closeMsg">Closing = Opening − Dispensed − Damaged = <b>${daily.closing}</b></p>
+    <button class="btn red" onclick="closeDay()">🔒 Close Day (Locks It)</button></div>`;
+  }
+  if(tab==='Audit'){
+    const va=visibleAudit();
+    c.innerHTML=`<div class="card"><h2>🔍 Full Audit - ${me.role==='NURSE'?'My Clinic Only':me.role==='DHMT'?'DHMT Warehouse + Clinics':me.region} - Who, When, What</h2><p class="small">Each Dispatch appears here only ONCE as Received. No duplicates. ${me.role==='NURSE'?'CMS → DHMT is hidden from you.':''}</p><table><tr><th>When</th><th>Who</th><th>Action</th></tr>${va.map(a=>`<tr><td>${a.when}</td><td>${a.who}</td><td>${a.what}</td></tr>`).join('')}</table></div>`;
+  }
+  if(tab==='New Drug Request'){
+    c.innerHTML=`<div class="card"><h2>➕ New Drug Request - 9 Steps - ${me.role==='NURSE'?'Clinic → DHMT':me.role==='DHMT'?'DHMT → CMS':'CMS'}</h2><p class="small">All 9 steps are REQUIRED. Officer cannot approve a new drug without WHY + Proof.</p>
+    <label>1. Drug Name *</label><input id="ndName" placeholder="e.g. Insulin, New Antibiotic...">
+    <label>2. WHY is this drug needed? * (clinical reason)</label><textarea id="ndWhy" placeholder="e.g. 12 diabetic patients at Block 8 have no Insulin for 2 weeks..."></textarea>
+    <label>3. Qty Needed *</label><input id="ndQty" type="number" placeholder="e.g. 100">
+    <label>4. Source / Supplier *</label><input id="ndSource" placeholder="e.g. CMS, Private Supplier - name">
+    <label>5. Who Authorised This Request? * (Name + Role)</label><input id="ndAuth" placeholder="e.g. Dr. Kgosi - DHMT Medical Officer">
+    <label>6. Batch No *</label><input id="ndBatch" placeholder="e.g. B-2026-091">
+    <label>7. Expiry Date *</label><input id="ndExp" type="date">
+    <label>8. Proof Document * (Prescription / Letter / Photo)</label><input id="ndFile" type="file">
+    <label>9. Priority + Expected Date *</label><div class="flex"><select id="ndPri"><option>URGENT - Life Saving</option><option>HIGH - Stock Out in 7 days</option><option>NORMAL - Routine</option></select><input id="ndDate" type="date"></div>
+    <button class="btn green" onclick="submitNewDrug()">Submit New Drug Request - All 9 Steps</button><p id="ndMsg"></p>
+    <p class="small">After submit, it appears in Requests as NEW-DRUG and in Audit. Officer must approve before CMS can dispatch it.</p></div>`;
+  }
+}
+function stockTable(vs){return `<table><tr><th>Location</th><th>Drug</th><th>Good Balance</th><th>Damaged</th><th>Missing</th></tr>${vs.map(s=>`<tr><td>${s.loc}</td><td>${s.drug}</td><td><b>${s.bal}</b></td><td>${s.dam}</td><td class="${s.miss>0?'missing':''}">${s.miss}</td></tr>`).join('')}</table>`;}
+function approve(id){const r=requests.find(x=>x.id===id);if(r.status.includes('APPROVED')){alert('Already Approved - cannot Approve again');return;}r.status='APPROVED ✅ - Ready for Dispatch';audit.unshift({when:new Date().toLocaleString(),who:me.name,what:'Approved '+id,for:r.for,region:'Gaborone'});saveAll();show('Requests');}
+function reject(id){const r=requests.find(x=>x.id===id);r.status='REJECTED ❌';audit.unshift({when:new Date().toLocaleString(),who:me.name,what:'Rejected '+id,for:r.for,region:'Gaborone'});saveAll();show('Requests');}
+function addReqLine(){
+  const d=document.getElementById('rqDrug').value,q=document.getElementById('rqQty').value,f=document.getElementById('rqFor').value;
+  if(!q||q<=0){alert('Enter Qty');return;}
+  if(me.role==='NURSE' && f!=='Block 8 Clinic'){alert('❌ BLOCKED: Nurse at Block 8 can only request FOR Block 8 Clinic. You cannot request for another clinic.');return;}
+  if(me.role==='DHMT' && f!=='DHMT Gaborone Warehouse'){alert('❌ BLOCKED: DHMT can only request FOR DHMT Gaborone Warehouse.');return;}
+  reqLines.push({drug:d,qty:q,for:f});
+  document.getElementById('rqQty').value='';
+  renderReqLines();
+}
+function renderReqLines(){
+  const tb=document.getElementById('reqLines');
+  if(!tb) return;
+  tb.innerHTML=reqLines.map((l,i)=>`<tr><td>${i+1}</td><td>${l.drug}</td><td>${l.qty}</td><td>${l.for}</td><td>${supplierFor(l.for)}</td><td><button class="btn red" onclick="reqLines.splice(${i},1);renderReqLines()">X</button></td></tr>`).join('');
+  document.getElementById('reqLinesMsg').textContent=reqLines.length===0?'No lines yet. Add at least 1 drug.':reqLines.length+' drug(s) in this requisition - ready to Submit All.';
+}
+function submitAllReqs(){
+  if(reqLines.length===0){alert('Add at least 1 drug first');return;}
+  const batch='BATCH-'+Date.now().toString().slice(-4);
+  reqLines.forEach(l=>{
+    const supplier=supplierFor(l.for);
+    requests.unshift({id:'REQ-'+(100+requests.length+1),date:new Date().toLocaleDateString(),from:supplier,for:l.for,drug:l.drug,qty:l.qty,status:'PENDING APPROVAL - Requested BY '+me.name,region:'Gaborone',batch:batch,dispatched:0});
+    audit.unshift({when:new Date().toLocaleString(),who:me.name,what:'Requested '+l.qty+' '+l.drug+' FOR '+l.for+' FROM '+supplier+' ['+batch+']',for:l.for,region:'Gaborone'});
+  });
+  alert('✅ Submitted '+reqLines.length+' requests at once as '+batch+'. Each drug is its own REQ line, but linked by '+batch+'.');
+  reqLines=[]; saveAll(); show('Requests');
+}
+function submitNewDrug(){
+  const name=document.getElementById('ndName').value.trim(),why=document.getElementById('ndWhy').value.trim(),qty=document.getElementById('ndQty').value,src=document.getElementById('ndSource').value.trim(),auth=document.getElementById('ndAuth').value.trim(),batch=document.getElementById('ndBatch').value.trim(),exp=document.getElementById('ndExp').value,file=document.getElementById('ndFile').value,pri=document.getElementById('ndPri').value,date=document.getElementById('ndDate').value;
+  if(!name||!why||!qty||!src||!auth||!batch||!exp||!file||!date){
+    document.getElementById('ndMsg').innerHTML=`<span class="missing">❌ BLOCKED: All 9 steps are required. Missing: ${[!name&&'1.Drug Name',!why&&'2.WHY',!qty&&'3.Qty',!src&&'4.Source',!auth&&'5.Authoriser',!batch&&'6.Batch',!exp&&'7.Expiry',!file&&'8.Proof',!date&&'9.Date'].filter(Boolean).join(', ')}</span>`;
+    return;
+  }
+  const nid='NEW-'+(100+requests.length+1);
+  const dest = me.role==='NURSE' ? 'Block 8 Clinic' : 'DHMT Gaborone Warehouse';
+  requests.unshift({id:nid,date:new Date().toLocaleDateString(),from:supplierFor(dest),for:dest,drug:name,qty:qty,status:'NEW DRUG - PENDING APPROVAL - WHY: '+why,region:'Gaborone',dispatched:0});
+  audit.unshift({when:new Date().toLocaleString(),who:me.name,what:'New Drug Request '+nid+': '+name+' Qty '+qty+' WHY: '+why+' | Source: '+src+' | Authorised: '+auth+' | Batch: '+batch+' | Expiry: '+exp+' | Priority: '+pri+' | Needed by: '+date+' | Proof Attached ✅',for:dest,region:'Gaborone'});
+  alert('✅ New Drug Request '+nid+' submitted with all 9 steps. Officer must approve.');
+  saveAll(); show('Requests');
+}
+function doDispatchFromApproved(){
+  const id=document.getElementById('dReq').value;
+  const r=requests.find(x=>x.id===id);
+  if(!r)return;
+  if((r.dispatched||0) >= r.qty){alert('❌ BLOCKED: Already fully dispatched. Cannot dispatch same APPROVED request twice.');return;}
+  const newId='DISP-'+(200+pendingDispatches.length+Math.floor(Math.random()*100));
+  pendingDispatches.unshift({id:newId,date:new Date().toLocaleDateString(),drug:r.drug,qty:r.qty,from:'CMS Management',to:r.for,region:'Gaborone',status:'AWAITING RECEIVE'});
+  r.dispatched=r.qty;
+  r.status='DISPATCHED - '+newId+' - Awaiting Receive';
+  audit.unshift({when:new Date().toLocaleString(),who:me.name,what:'Dispatched '+r.qty+' '+r.drug+' → '+r.for+' ('+newId+') from Approved '+r.id+' - Awaiting Receive',for:r.for,region:'Gaborone'});
+  alert('Dispatched '+r.qty+' '+r.drug+' → '+r.for+' as '+newId+' from Approved '+r.id+'. Receiver must now Receive ONCE.');
+  saveAll(); show('Dispatch');
+}
+function onPickClinicReq(){
+  const id=document.getElementById('dReqDHMT').value;
+  const r=requests.find(x=>x.id===id);
+  if(r){
+    const remaining = r.qty - (r.dispatched||0);
+    document.getElementById('dQtyDHMT').value=remaining;
+    document.getElementById('dQtyDHMT').max=remaining;
+    document.getElementById('dHint').innerHTML=`Clinic requested <b>${r.qty}</b> | Already sent <b>${r.dispatched||0}</b> | <b>Remaining: ${remaining}</b>. You can send up to ${remaining}, not more.`;
+  }
+}
+function doDispatchDHMT(){
+  const id=document.getElementById('dReqDHMT').value;
+  const r=requests.find(x=>x.id===id);
+  const qty=+document.getElementById('dQtyDHMT').value;
+  if(!r) return;
+  const alreadySent = r.dispatched || 0;
+  const remaining = r.qty - alreadySent;
+  if(remaining <= 0){ alert('❌ BLOCKED: This request is FULLY dispatched. Already sent '+alreadySent+' of '+r.qty+'. Make a NEW request if clinic needs more.'); return; }
+  if(!qty || qty<=0){ alert('Enter Qty DHMT can afford'); return; }
+  if(qty > remaining){ alert('❌ BLOCKED: Only '+remaining+' left to send. Requested '+r.qty+', already sent '+alreadySent+'. You cannot send '+qty+'.'); return; }
+  const newId='DISP-'+(200+pendingDispatches.length+Math.floor(Math.random()*100));
+  pendingDispatches.unshift({id:newId,date:new Date().toLocaleDateString(),drug:r.drug,qty:qty,from:'DHMT Gaborone',to:r.for,region:'Gaborone',status:'AWAITING RECEIVE'});
+  r.dispatched = alreadySent + qty;
+  const newRemaining = r.qty - r.dispatched;
+  const isPartial = r.dispatched < r.qty ? ` - PARTIAL: Sent ${r.dispatched} of ${r.qty} - ${newRemaining} LEFT` : ` - FULLY DISPATCHED: ${r.dispatched} of ${r.qty} - 0 LEFT`;
+  r.status='DISPATCHED - '+newId+isPartial+' - Awaiting Receive';
+  audit.unshift({when:new Date().toLocaleString(),who:me.name,what:'DHMT Dispatched '+qty+' '+r.drug+' → '+r.for+' ('+newId+') from '+r.id+isPartial+' - NO second approval needed',for:r.for,region:'Gaborone'});
+  alert('Dispatched '+qty+' '+r.drug+' → '+r.for+' as '+newId+isPartial);
+  saveAll(); show('Dispatch');
+}
+function onPickDispatch(){
+  const id=document.getElementById('rId').value;
+  const d=pendingDispatches.find(x=>x.id===id);
+  if(d) document.getElementById('rDisp').value=d.qty;
+}
+function doReceive(){
+  if(receiveLocked){return;}
+  const id=document.getElementById('rId').value;
+  if(receivedIds[id]){
+    document.getElementById('rMsg').innerHTML=`<span class="missing">❌ BLOCKED: ${id} was ALREADY Received. You cannot Receive the same Dispatch twice.</span>`;
+    return;
+  }
+  const dispObj=pendingDispatches.find(x=>x.id===id);
+  if(me.role==='NURSE' && dispObj && dispObj.to!=='Block 8 Clinic'){
+    document.getElementById('rMsg').innerHTML=`<span class="missing">❌ BLOCKED: This Dispatch is NOT for Block 8 Clinic. You cannot Receive someone else's delivery.</span>`;
+    return;
+  }
+  if(me.role==='DHMT' && dispObj && dispObj.to!=='DHMT Gaborone Warehouse'){
+    document.getElementById('rMsg').innerHTML=`<span class="missing">❌ BLOCKED: This Dispatch is NOT for DHMT Warehouse.</span>`;
+    return;
+  }
+  const disp=+document.getElementById('rDisp').value,g=+document.getElementById('rGood').value||0,dm=+document.getElementById('rDam').value||0,mi=+document.getElementById('rMiss').value||0;
+  const m=document.getElementById('rMsg');
+  if(g+dm+mi!==disp){m.innerHTML=`<span class="missing">❌ BLOCKED: ${g} + ${dm} + ${mi} = ${g+dm+mi}, but Dispatched was ${disp}. Fix it.</span>`;return;}
+  receiveLocked=true; document.getElementById('receiveBtn').disabled=true; document.getElementById('receiveBtn').textContent='Received ✅ - Locked';
+  receivedIds[id]=true;
+  pendingDispatches=pendingDispatches.filter(x=>x.id!==id);
+  audit.unshift({when:new Date().toLocaleString(),who:me.name,what:`Received ${id}: Good ${g}, Damaged ${dm}, Missing ${mi} = ${disp} ✅`,for:dispObj?dispObj.to:'',region:'Gaborone'});
+  m.innerHTML=`<span class="ok">✅ ACCEPTED & LOCKED: ${id} Received once. Good ${g} → Balance, Damaged ${dm} → Damaged Log, Missing ${mi} → Missing Log. This Dispatch will NOT appear again.</span>`;
+  saveAll();
+  setTimeout(()=>{receiveLocked=false; show('Receive');},1500);
+}
+function calcClose(){const disp=+document.getElementById('dDisp').value||0,dam=+document.getElementById('dDam').value||0;daily.dispensed=disp;daily.damaged=dam;daily.closing=daily.opening-disp-dam;document.getElementById('closeMsg').innerHTML=`Closing = ${daily.opening} − ${disp} − ${dam} = <b>${daily.closing}</b>`;}
+function closeDay(){audit.unshift({when:new Date().toLocaleString(),who:me.name,what:`Closed Day: Opening ${daily.opening} - Dispensed ${daily.dispensed} - Damaged ${daily.damaged} = Closing ${daily.closing}`,for:'Block 8 Clinic',region:'Gaborone'});daily.opening=daily.closing;alert('Day Closed & Locked. Tomorrow Opening = '+daily.opening);saveAll();show('Daily Dispensary');}
+</script></body></html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botswana Drug Tracker — Pitch | CMS → DHMT → Clinic</title>
+<style>
+*{box-sizing:border-box}body{font-family:Inter,system-ui,Arial;margin:0;background:#fff;color:#0F172A}
+header{background:#0A2540;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header b{font-size:18px}.top a{background:#fff;color:#0A2540;padding:8px 16px;border-radius:999px;font-weight:700;text-decoration:none}
+.hero{background:linear-gradient(160deg,#0A2540,#0E4A6B 60%,#0E7C7B);color:#fff;padding:56px 20px;text-align:center}
+.hero h1{font-size:42px;line-height:1.1;margin:0}.hero p{opacity:.9;font-size:18px;line-height:1.6;max-width:800px;margin:16px auto}
+.hero a{display:inline-block;background:#fff;color:#0A2540;padding:14px 28px;border-radius:999px;font-weight:800;text-decoration:none;margin:8px 6px}
+.hero a.green{background:#0E7C7B;color:#fff}
+.wrap{max-width:1280px;width:96%;margin:0 auto;padding:20px 10px}.card{background:#fff;border-radius:14px;padding:22px;border:1px solid #E2E8F0;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+h2{margin:0 0 10px}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.stat{background:#0A2540;color:#fff;border-radius:12px;padding:16px}.stat div{font-size:28px;font-weight:800}.small{font-size:13px;color:#475569}
+.flow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;font-weight:800}.flow div{background:#0A2540;color:#fff;padding:12px 18px;border-radius:12px}.flow span{font-size:22px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:#0A2540;color:#fff;padding:9px;text-align:left}td{border-bottom:1px solid #E2E8F0;padding:9px}
+.missing{color:#DC2626;font-weight:800}.ok{color:#15803D;font-weight:800}
+button.btn{background:#0A2540;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+footer{text-align:center;padding:20px;color:#64748B;font-size:13px}
+</style></head><body>
+<header><div><b>💊 Botswana Drug Tracker</b></div><div class="top"><a href="index.html">Open System →</a></div></header>
+
+<div class="hero">
+<h1>Every Drug.<br>Every Movement.<br>Accounted For.</h1>
+<p>CMS → DHMT Warehouse → Clinic. No drug is lost, damaged, or missing without a record.<br><b>Good + Damaged + Missing = Dispatched. Always.</b></p>
+<a href="index.html">Open Live System →</a><a class="green" href="#demo">Try Demo Logins ↓</a>
+<p style="font-size:13px;opacity:.8">Presented by Ndiye I Fani • V6.8 • Gaborone Demo</p>
+</div>
+
+<div class="wrap">
+<div class="card"><h2>❌ The Problem</h2>
+<p>Today, drugs leave CMS and no one can prove where they went. A clinic says “we never got it.” DHMT says “we sent it.” CMS says “we dispatched it.” Paper gets lost. Damaged and missing drugs are never recorded. Stock counts are guessed.</p>
+<p><b>Result:</b> Stock-outs, expired drugs, and no one accountable.</p></div>
+
+<div class="card"><h2>✅ The Solution — 3 Levels, 1 Truth</h2>
+<div class="flow"><div>CMS<br><span style="font-size:13px;font-weight:400">National Store</span></div><span>→</span><div>DHMT Warehouse<br><span style="font-size:13px;font-weight:400">Gaborone</span></div><span>→</span><div>Block 8 Clinic<br><span style="font-size:13px;font-weight:400">Patient</span></div></div>
+<p style="margin-top:14px"><b>1. CMS → DHMT:</b> Needs Officer Approval. Qty LOCKED. Cannot dispatch twice.<br><b>2. DHMT → Clinic:</b> NO second approval. Partial allowed, but total can NEVER exceed requested. 100 request = 50 + 50, never 150.<br><b>3. Receive:</b> One Dispatch = One Receive. Good + Damaged + Missing must equal Dispatched, or BLOCKED.</p></div>
+
+<div class="grid">
+<div class="stat"><span>Demo Good In Stock</span><div>2640</div></div>
+<div class="stat" style="background:#0E7C7B"><span>Damaged Logged</span><div>13</div></div>
+<div class="stat" style="background:#991B1B"><span>Missing Logged ⚠️</span><div>5</div></div>
+</div>
+
+<div class="card"><h2>📊 Live Example — Gaborone</h2>
+<table><tr><th>Route</th><th>Dispatched</th><th>Breakdown</th></tr>
+<tr><td>CMS → DHMT</td><td>500 Paracetamol</td><td>Good 490 + Damaged 7 + <span class="missing">Missing 3</span> = 500 ✅</td></tr>
+<tr><td>DHMT → Block 8</td><td>50 Paracetamol</td><td>Good 45 + Damaged 3 + <span class="missing">Missing 2</span> = 50 ✅</td></tr>
+</table>
+<p class="small">Every breakdown is in Audit — Who, When, What, with Date. Nothing is hidden.</p></div>
+
+<div class="card"><h2>🔒 Who Sees What — No Leaks</h2>
+<table><tr><th>Role</th><th>SEES</th><th>Can REQUEST FOR</th></tr>
+<tr><td><b>Nurse - Block 8</b></td><td>ONLY Block 8 Clinic</td><td>ONLY Block 8 Clinic</td></tr>
+<tr><td><b>DHMT Gaborone</b></td><td>Warehouse + ALL Clinics in Gaborone</td><td>ONLY DHMT Warehouse (from CMS)</td></tr>
+<tr><td><b>CMS / Officer</b></td><td>ALL</td><td>ALL / Approve</td></tr>
+</table>
+<p class="small">Nurse never sees CMS → DHMT. Nurse can never request for Broadhurst. No self-send — never Block 8 → Block 8.</p></div>
+
+<div class="card"><h2>✨ What’s New in V6.8</h2>
+<p>✅ <b>Multiple Requests:</b> Add Paracetamol + Tenofovir + ORS in ONE requisition, Submit All, same BATCH<br>
+✅ <b>New Drug Request — 9 Steps:</b> 1. Drug Name, 2. WHY, 3. Qty, 4. Source, 5. Authoriser, 6. Batch, 7. Expiry, 8. Proof, 9. Priority + Date — all required, for Nurse + DHMT<br>
+✅ <b>Partial Dispatch — Fixed:</b> Tracks Remaining. 100 = 50 + 50. Cannot send 150.<br>
+✅ <b>Dates Everywhere:</b> Requests, Dispatches, Receives, Audit all have Dates<br>
+✅ <b>Saved Data:</b> Refresh / Logout does NOT wipe your work<br>
+✅ <b>Full Audit:</b> Every action logged once, no duplicates</p></div>
+
+<div class="card" id="demo"><h2>🔑 Try It Live — Demo Logins</h2>
+<table><tr><th>Role</th><th>Username</th><th>Password</th><th>Try This</th></tr>
+<tr><td>CMS</td><td>cms</td><td>cms123</td><td>Dispatch APPROVED requests only, Qty locked</td></tr>
+<tr><td>DHMT</td><td>admin@gaborone</td><td>dhmt123</td><td>Dispatch 50 + 50 for 100 request, Partial</td></tr>
+<tr><td>Officer</td><td>officer1</td><td>off123</td><td>Approve / Reject CMS requests</td></tr>
+<tr><td>Nurse Block 8</td><td>nurse@block8</td><td>nurse123</td><td>Request multiple drugs, Receive with breakdown</td></tr>
+</table>
+<p style="text-align:center;margin-top:16px"><a href="index.html" style="display:inline-block;background:#0A2540;color:#fff;padding:14px 28px;border-radius:999px;font-weight:800;text-decoration:none">Open System →</a></p>
+<p class="small" style="text-align:center">Start as Nurse → Requests → Add 2 drugs → Submit All → Login as DHMT → Dispatch → Login as Nurse → Receive</p></div>
+
+<div class="card"><h2>🩺 Daily Dispensary</h2><p>Opening − Dispensed − Damaged = Closing. Day closes and locks. Tomorrow Opening = Today Closing. No editing yesterday.</p></div>
+</div>
+<footer>Botswana Drug Tracker • CMS → DHMT → Clinic • V6.8 • Presented by Ndiye I Fani</footer>
+</body></html>

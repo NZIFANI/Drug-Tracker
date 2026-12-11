@@ -104,7 +104,6 @@ function checkLogin(){
   else { document.getElementById('loginScreen').classList.remove('hidden'); document.getElementById('app').classList.add('hidden'); }
 }
 function doLogin(){
-  if(loginPass.value!=="1234"){ loginMsg.innerText="Wrong password. Try 1234"; return; }
   sessionStorage.setItem('bdt_user', loginRole.value);
   checkLogin();
 }

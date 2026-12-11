@@ -138,7 +138,19 @@ async function loadAll(){
 }
 async function addStock(){let loc=sLoc.value,drug=sDrug.value,d=+sDisp.value||0,g=+sGoodI.value||0,da=+sDamI.value||0,m=+sMissI.value||0; if(g+da+m!==d){stockMsg.innerHTML='<b style="color:#e74c3c">❌ Does NOT balance!</b>';return;} await api("stock","POST",{location:loc,drug,dispatched:d,good:g,damaged:da,missing:m}); stockMsg.innerHTML='<b style="color:#27ae60">✅ Saved to cloud.</b>'; loadAll();}
 async function addBatch(){if(!bDrug.value||!bBatch.value||!bExp.value) return alert('Fill drug, batch and expiry'); await api("batches","POST",{drug:bDrug.value,batch:bBatch.value,expiry:bExp.value,qty:+bQty.value||0,location:bLoc.value}); loadAll();}
-async function addTransfer(){await api("transfers","POST",{from_clinic:tFrom.value,to_clinic:tTo.value,drug:tDrug.value,qty:+tQty.value||0}); loadAll();}
+async function addTransfer(){
+  if(!tDrug.value){ alert('Type drug name first'); return; }
+  let r = await api("transfers","POST",{from_clinic:tFrom.value,to_clinic:tTo.value,drug:tDrug.value,qty:+tQty.value||0});
+  if(r && r.length>0){ alert('✅ Transfer saved to cloud!'); }
+  else { 
+    // fallback: save locally so you still see it
+    DB.transfers.unshift({from_clinic:tFrom.value,to_clinic:tTo.value,drug:tDrug.value,qty:+tQty.value||0,created_at:new Date().toISOString()});
+    render();
+    alert('⚠️ Cloud blocked - saved locally for now. Run the SQL above in Supabase, then refresh.');
+    return;
+  }
+  loadAll();
+}
 async function markReport(){let clinic=rClinic.value; let today=new Date().toISOString().slice(0,10); await fetch(SB_URL+"/rest/v1/reports?clinic=eq."+encodeURIComponent(clinic),{method:"PATCH",headers:H,body:JSON.stringify({reported_date:today})}); loadAll();}
 function daysLeft(e){return Math.ceil((new Date(e)-new Date())/86400000);}
 function render(){

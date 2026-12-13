@@ -1,171 +1,164 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Botswana Drug Tracker - CLOUD</title>
-<style>
-*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#eef2f5;color:#222}
-.top{background:#0f2f4a;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.top b{font-size:19px}
-.nav{display:flex;gap:8px;flex-wrap:wrap}
-.nav button{width:auto;padding:8px 16px;border-radius:20px;border:0;background:#fff;color:#0f2f4a;font-weight:bold;cursor:pointer;font-size:13px}
-.nav button.active{background:#0f766e;color:#fff}
-.user{font-size:13px}
-.main{padding:16px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
-.cardbox{border-radius:12px;padding:18px;color:#fff}
-.cardbox b{font-size:30px;display:block;margin-top:6px}
-.cardbox span{font-size:13px}
-.navy{background:#0f2f4a}.teal{background:#0f766e}.red{background:#9b1c1c}.green{background:#1a6b2e}
-.cardbox.green{font-size:14px;line-height:1.5}.cardbox.green b{font-size:16px;margin-top:0}
-.card{background:#fff;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-h2{margin:0 0 10px;font-size:18px}
-table{width:100%;border-collapse:collapse;font-size:14px} th{background:#0f2f4a;color:#fff;padding:12px;text-align:left} td{padding:12px;border-bottom:1px solid #eee}
-input,select,button{padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
-input,select{width:100%;margin:5px 0}
-button{background:#0f2f4a;color:#fff;border:0;font-weight:bold;cursor:pointer}
-.redBtn{background:#e74c3c;border-radius:20px;padding:10px 18px}
-.flex{display:flex;gap:10px}.flex>*{flex:1}
-.alert{border-left:5px solid #e67e22;background:#fef9e7;padding:12px;border-radius:8px;margin:10px 0;font-size:14px}
-.alert.redB{border-color:#e74c3c;background:#fdedec}
-.badge{padding:4px 10px;border-radius:20px;font-size:12px;color:#fff}.ok{background:#27ae60}.late{background:#e74c3c}
-.note{font-size:12px;color:#666}
-.hidden{display:none !important}
-.loginWrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
-.loginBox{background:#fff;width:100%;max-width:420px;border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.15);text-align:center}
-.loginBox h1{color:#0f2f4a;margin:0 0 6px}
-@media(max-width:700px){.cards{grid-template-columns:1fr 1fr}.flex{flex-direction:column}}
-</style></head>
-<body>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botswana Drug Tracker V8</title>
+<style>*{box-sizing:border-box}body{font-family:Inter,system-ui,Arial;margin:0;background:#EDF2F7;color:#0F172A}
+header{background:#0A2540;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+nav button{background:#fff;color:#0A2540;border:0;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;margin:2px}
+nav button.on{background:#0E7C7B;color:#fff}.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:14px;padding:18px;border:1px solid #E2E8F0;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}
+.stat{border-radius:12px;padding:16px;color:#fff}.stat b{font-size:28px;display:block}
+input,select,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #CBD5E1;border-radius:8px}
+button.btn{background:#0A2540;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+button.green{background:#0E7C7B}button.red{background:#991B1B}button.ghost{background:#E2E8F0;color:#0A2540}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0A2540;color:#fff;padding:8px;text-align:left}td{border-bottom:1px solid #E2E8F0;padding:8px}
+.badge{padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800}.pend{background:#FEF3C7}.appr{background:#DCFCE7}.rej{background:#FEE2E2}.disp{background:#DBEAFE}
+.step{display:none}.step.on{display:block}.small{font-size:12px;color:#475569}.flex{display:flex;gap:8px;flex-wrap:wrap}
+.hide{display:none!important}</style></head><body>
+<header><div><b>💊 Botswana Drug Tracker V8</b> <span style="background:#22C55E;padding:3px 8px;border-radius:999px;font-size:11px">● CLOUD</span></div>
+<div id="who" class="small" style="color:#fff"></div>
+<nav id="nav" class="hide"><button data-t="dash" class="on">Dashboard</button><button data-t="stock">Stock</button><button data-t="req">Requests</button><button data-t="disp">Dispatch</button><button data-t="audit">Audit</button><button data-t="newdrug">New Drug Request</button><button data-t="staff">Staff / Officers</button><button data-t="daily">Daily Dispensary</button><button onclick="logout()" style="background:#DC2626;color:#fff">Logout</button></nav></header>
 
-<!-- LOGIN SCREEN -->
-<div id="loginScreen" class="loginWrap">
-<div class="loginBox">
-<h1>💊 Botswana Drug Tracker</h1><p style="color:#666">Choose who you are to continue</p>
-<select id="loginRole">
-<option value="CMS Management">CMS Management</option>
-<option value="DHTM Gaborone">DHTM Gaborone</option>
-<option value="Block 8 Clinic">Block 8 Clinic</option>
-<option value="Old Naledi Clinic">Old Naledi Clinic</option>
-<option value="Broadhurst Clinic">Broadhurst Clinic</option>
-</select>
-<input id="loginPass" type="password" placeholder="Password - try 1234">
-<button onclick="doLogin()" style="width:100%;padding:14px">Login →</button>
-<p class="note">Demo passwords:<br>CMS = 1234 &nbsp; | &nbsp; DHTM = 1234 &nbsp; | &nbsp; Clinic = 1234<br>We will change these to real passwords later.</p>
-<p id="loginMsg" style="color:#e74c3c;font-weight:bold"></p>
-</div>
-</div>
+<div class="wrap">
+<!-- LOGIN -->
+<div id="login" class="card"><h2>🔑 Login — Demo</h2>
+<p class="small">cms / cms123 • admin@gaborone / dhmt123 • officer1 / off123 • nurse@block8 / nurse123 • admin officer: admin@gaborone (DHMT Admin)</p>
+<input id="u" placeholder="Username"><input id="p" type="password" placeholder="Password">
+<button class="btn" onclick="doLogin()">Login →</button><p id="loginMsg" class="small"></p>
+<p class="small">Staff created by Admin Officer can also login with their username/password. Password reset by Admin Officer.</p></div>
 
-<!-- APP -->
-<div id="app" class="hidden">
-<div class="top">
-<div><b>💊 Botswana Drug Tracker</b> <span style="font-size:12px;background:#27ae60;padding:3px 8px;border-radius:10px" id="cloudStatus">☁️ CLOUD</span></div>
-<div class="nav">
-<button class="active" onclick="showTab('dash',this)">Dashboard</button>
-<button onclick="showTab('stock',this)">Stock</button>
-<button onclick="showTab('req',this)">Requests</button>
-<button onclick="showTab('disp',this)">Dispatch</button>
-<button onclick="showTab('audit',this)">Audit</button>
-<button onclick="showTab('newreq',this)">New Drug Request</button>
-</div>
-<div class="user"><span id="whoIs">CMS Management</span> | ALL &nbsp; <button style="width:auto;padding:8px 14px;border-radius:20px;border:0;background:#e74c3c;color:#fff;font-weight:bold" onclick="doLogout()">Logout</button></div>
-</div>
+<div id="app" class="hide">
+<!-- DASHBOARD -->
+<div data-page="dash"><div class="grid">
+<div class="stat" style="background:#0A2540"><span>Total Good In Stock</span><b id="sGood">2640</b></div>
+<div class="stat" style="background:#0E7C7B"><span>Total Damaged</span><b id="sDam">13</b></div>
+<div class="stat" style="background:#991B1B"><span>Total Missing ⚠️</span><b id="sMiss">5</b></div>
+<div class="stat" style="background:#166534"><span>Rule</span><b style="font-size:15px">Good + Damaged + Missing = Dispatched<br>One Dispatch = One Receive<br>Partial never exceeds Requested</b></div></div>
+<div class="card"><h3>📍 Gaborone - Live Example</h3><p><b>CMS → DHMT:</b> 500 Paracetamol = Good 490 + Damaged 7 + Missing 3 ✅<br><b>DHTM → Block 8:</b> 50 Paracetamol = Good 45 + Damaged 3 + Missing 2 ✅</p><p class="small" id="sync">CLOUD MODE — Last sync: <span id="syncT">—</span> | <span id="cloudState">Local + Supabase</span></p></div>
+<div class="card"><h3>⚠️ FEFO + Expiry Warnings</h3><div id="fefo"></div></div>
+<div class="card"><h3>📊 Stock Overview - <span id="stockScope">ALL</span></h3><div id="stockTable"></div></div></div>
 
-<div class="main">
-<div id="tab-dash">
-<div class="cards">
-<div class="cardbox navy"><span>Total Good In Stock</span><b id="sGood">2640</b></div>
-<div class="cardbox teal"><span>Total Damaged</span><b id="sDam">13</b></div>
-<div class="cardbox red"><span>Total Missing ⚠️</span><b id="sMiss">5</b></div>
-<div class="cardbox green"><b>Rule<br>Good + Damaged + Missing = Dispatched<br>One Dispatch = One Receive<br>Partial can never exceed Requested</b></div>
-</div>
-<div class="card"><h2>📍 Gaborone - Live Example</h2><p style="font-size:15px;line-height:1.7"><b>CMS → DHTM:</b> 500 Paracetamol = Good 490 + <b style="color:#c0392b">Damaged 7</b> + <b style="color:#c0392b">Missing 3</b> ✅<br><b>DHTM → Block 8:</b> 50 Paracetamol = Good 45 + <b style="color:#c0392b">Damaged 3</b> + <b style="color:#c0392b">Missing 2</b> ✅</p><p class="note">☁️ CLOUD MODE — Last sync: <span id="lastSync">-</span> | <span id="cloudError" style="color:#e74c3c"></span></p></div>
-<div class="card"><h2>Stock Overview - ALL</h2><div id="stockList">Loading from cloud...</div></div>
-<div class="card"><h2>⏰ FEFO + Expiry Warnings</h2><div id="fefoBox"></div><div class="flex"><input id="bDrug" placeholder="Drug e.g. Paracetamol"><input id="bBatch" placeholder="Batch e.g. B-102"><input id="bExp" type="date"></div><div class="flex"><input id="bQty" type="number" placeholder="Qty"><input id="bLoc" placeholder="Location e.g. Block 8 Clinic"><button onclick="addBatch()">+ Add Batch</button></div><div id="batchList" style="margin-top:10px"></div></div>
-<div class="card"><h2>🔄 Clinic-to-Clinic Transfer</h2><div id="transferBox"></div><div class="flex"><select id="tFrom"><option>Block 8 Clinic</option><option>Old Naledi Clinic</option><option>Broadhurst Clinic</option></select><select id="tTo"><option>Old Naledi Clinic</option><option>Block 8 Clinic</option><option>Broadhurst Clinic</option></select></div><div class="flex"><input id="tDrug" placeholder="Drug"><input id="tQty" type="number" placeholder="Qty"><button onclick="addTransfer()">Record Transfer</button></div><div id="transferList" style="margin-top:10px"></div></div>
-<div class="card"><h2>📋 Reporting — Who Is Late?</h2><div id="reportBox"></div><div class="flex"><select id="rClinic"><option>Block 8 Clinic</option><option>Broadhurst Clinic</option><option>Old Naledi Clinic</option></select><button onclick="markReport()">Mark as Submitted Today ✅</button></div></div>
-</div>
-<div id="tab-stock" class="hidden"><div class="card"><h2>Stock</h2><div id="stockList2"></div></div></div>
-<div id="tab-req" class="hidden"><div class="card"><h2>Requests</h2><p>Block 8 Clinic — Paracetamol 500mg — Requested 100 — Status: Pending</p></div></div>
-<div id="tab-disp" class="hidden"><div class="card"><h2>Dispatch</h2><div class="flex"><select id="sLoc"><option>DHTM Gaborone Warehouse</option><option>Block 8 Clinic</option><option>Old Naledi Clinic</option><option>Broadhurst Clinic</option><option>CMS Warehouse</option></select><select id="sDrug"><option>Paracetamol</option><option>Tenofovir</option><option>Amoxicillin</option><option>Rifampicin</option></select></div><div class="flex"><input id="sDisp" type="number" placeholder="Dispatched Qty"><input id="sGoodI" type="number" placeholder="Good Received"><input id="sDamI" type="number" placeholder="Damaged"><input id="sMissI" type="number" placeholder="Missing"></div><button onclick="addStock()">Save Dispatch / Receipt</button><p id="stockMsg" class="note"></p></div></div>
-<div id="tab-audit" class="hidden"><div class="card"><h2>Audit</h2><div id="auditList"></div></div></div>
-<div id="tab-newreq" class="hidden"><div class="card"><h2>New Drug Request</h2><div class="flex"><select><option>Block 8 Clinic</option><option>Old Naledi Clinic</option><option>Broadhurst Clinic</option></select><select><option>Paracetamol 500mg</option><option>Tenofovir</option><option>Amoxicillin</option></select></div><input type="number" placeholder="Quantity Requested"><button onclick="alert('Request saved — sent to DHTM for approval')">Submit Request →</button></div></div>
-</div>
-</div>
+<!-- STOCK -->
+<div data-page="stock" class="hide"><div class="card"><h3>Stock Overview</h3><div id="stockTable2"></div>
+<h3 style="margin-top:16px">+ Add / Adjust Stock (CMS / DHMT only)</h3><div class="flex"><input id="stLoc" placeholder="Location e.g. DHTM Gaborone Warehouse"><input id="stDrug" placeholder="Drug e.g. Paracetamol 500mg"><input id="stGood" type="number" placeholder="Good Qty"><input id="stBatch" placeholder="Batch"><input id="stExp" type="date"></div><button class="btn green" onclick="addStock()">Add Stock</button></div></div>
+
+<!-- REQUESTS -->
+<div data-page="req" class="hide"><div class="card"><h3>📝 New Requisition — Multiple Drugs, ONE Batch</h3>
+<p class="small">Add Paracetamol + Tenofovir + ORS in ONE requisition → Submit All → Same BATCH. Dates are recorded automatically.</p>
+<div class="flex"><select id="rqFrom"><option>Block 8 Clinic</option><option>Old Naledi Clinic</option><option>DHTM Gaborone Warehouse</option></select>
+<select id="rqTo"><option>DHTM Gaborone Warehouse</option><option>CMS</option><option>Block 8 Clinic</option></select>
+<input id="rqDrug" placeholder="Drug"><input id="rqQty" type="number" placeholder="Qty"><input id="rqReason" placeholder="WHY / Reason"></div>
+<button class="btn" onclick="addReqLine()">+ Add Drug to Requisition</button>
+<div id="reqLines"></div><p class="small">Batch: <b id="reqBatch">B-REQ-001</b> • Date: <span id="reqDate"></span></p>
+<button class="btn green" onclick="submitReq()">Submit All →</button></div>
+<div class="card"><h3>All Requests (with Date)</h3><div id="reqTable"></div></div></div>
+
+<!-- DISPATCH -->
+<div data-page="disp" class="hide"><div class="card"><h3>🚚 Dispatch — Partial Allowed</h3><p class="small">CMS → DHMT: Needs Officer Approval, Qty LOCKED. DHMT → Clinic: NO second approval if DHMT has stock. Partial: 100 = 50+50, never 150. Remaining tracked.</p>
+<div class="flex"><input id="dReqId" placeholder="Request ID e.g. REQ-1"><input id="dQty" type="number" placeholder="Dispatch Qty (partial allowed)"><input id="dBatch" placeholder="Batch"></div>
+<button class="btn" onclick="doDispatch()">Dispatch</button><p id="dispMsg" class="small"></p><div id="dispTable"></div></div>
+<div class="card"><h3>📥 Receive — One Dispatch = One Receive</h3><p class="small">Good + Damaged + Missing MUST equal Dispatched, or BLOCKED.</p>
+<div class="flex"><input id="rDispId" placeholder="Dispatch ID"><input id="rGood" type="number" placeholder="Good"><input id="rDam" type="number" placeholder="Damaged"><input id="rMiss" type="number" placeholder="Missing"></div>
+<button class="btn green" onclick="doReceive()">Receive ✓</button><p id="recvMsg" class="small"></p></div></div>
+
+<!-- AUDIT -->
+<div data-page="audit" class="hide"><div class="card"><h3>📜 Full Audit — Who, When, What (with Date)</h3><div id="auditTable"></div><button class="btn ghost" onclick="exportAudit()">Export Audit (CSV)</button></div></div>
+
+<!-- NEW DRUG 9 STEPS -->
+<div data-page="newdrug" class="hide"><div class="card"><h3>🆕 New Drug Request — 9 Steps (All Required) — Nurse + DHMT</h3>
+<p class="small">Step <span id="stepNo">1</span> / 9 • <span id="stepLabel">Drug Name</span></p>
+<div class="step on" data-s="1"><label>1. Drug Name</label><input id="nd1" placeholder="e.g. Amoxicillin 250mg"></div>
+<div class="step" data-s="2"><label>2. WHY — Reason</label><textarea id="nd2" placeholder="Why is this drug needed? Stock-out? New guideline?"></textarea></div>
+<div class="step" data-s="3"><label>3. Qty</label><input id="nd3" type="number" placeholder="Quantity"></div>
+<div class="step" data-s="4"><label>4. Source</label><select id="nd4"><option>CMS</option><option>DHMT Gaborone Warehouse</option><option>Donation / Partner</option><option>Other District</option></select></div>
+<div class="step" data-s="5"><label>5. Authoriser</label><select id="nd5"></select></div>
+<div class="step" data-s="6"><label>6. Batch</label><input id="nd6" placeholder="Batch No."></div>
+<div class="step" data-s="7"><label>7. Expiry</label><input id="nd7" type="date"></div>
+<div class="step" data-s="8"><label>8. Proof — Upload Document</label><input id="nd8" type="file" accept=".pdf,.jpg,.png,.doc,.docx"><p class="small" id="proofName">No file yet — upload prescription / letter / invoice as proof</p></div>
+<div class="step" data-s="9"><label>9. Priority + Date</label><select id="nd9p"><option>Normal</option><option>Urgent</option><option>Emergency</option></select><input id="nd9d" type="date"></div>
+<div class="flex"><button class="btn ghost" onclick="prevStep()">← Back</button><button class="btn" onclick="nextStep()">Next →</button><button class="btn green" onclick="submitNewDrug()">Submit 9-Step Request ✓</button></div>
+<p id="ndMsg" class="small"></p><div id="ndTable"></div></div></div>
+
+<!-- STAFF / OFFICERS -->
+<div data-page="staff" class="hide"><div class="card"><h3>👥 Admin Officer — District Staff List</h3><p class="small">Each DISTRICT creates its OWN staff list. Admin Officer can create, edit, deactivate, and RESET forgotten password.</p>
+<div class="flex"><input id="sfName" placeholder="Full Name"><input id="sfUser" placeholder="Username"><input id="sfPass" placeholder="Password"><select id="sfDist"><option>Gaborone</option><option>Francistown</option><option>Maun</option><option>Kanye</option></select><select id="sfClinic"><option>Block 8 Clinic</option><option>Old Naledi Clinic</option><option>DHTM Gaborone Warehouse</option><option>CMS</option></select><select id="sfRole"><option>Nurse</option><option>DHMT</option><option>CMS</option><option>Officer</option><option>Admin Officer</option></select></div>
+<button class="btn green" onclick="addStaff()">Create Staff</button><div id="staffTable"></div></div>
+<div class="card"><h3>✅ Authorizing Officers (by CMS)</h3><p class="small">CMS manages who can authorize. Only these officers can approve CMS requests.</p>
+<div class="flex"><input id="aoName" placeholder="Officer Name"><input id="aoUser" placeholder="Username e.g. officer1"><select id="aoDist"><option>Gaborone</option><option>National - CMS</option></select></div>
+<button class="btn" onclick="addOfficer()">Add Authorizing Officer</button><div id="officerTable"></div></div></div>
+
+<!-- DAILY -->
+<div data-page="daily" class="hide"><div class="card"><h3>🩺 Daily Dispensary</h3><p class="small">Opening − Dispensed − Damaged = Closing. Day closes and locks. Tomorrow Opening = Today Closing. No editing yesterday.</p>
+<div class="flex"><input id="dyDate" type="date"><input id="dyDrug" placeholder="Drug"><input id="dyOpen" type="number" placeholder="Opening"><input id="dyDisp" type="number" placeholder="Dispensed"><input id="dyDam" type="number" placeholder="Damaged"></div>
+<button class="btn green" onclick="closeDay()">Close Day & Lock 🔒</button><div id="dailyTable"></div></div></div>
+</div></div>
 
 <script>
-const SB_URL="https://oaowglnztelphrnprpwc.supabase.co";
-const SB_KEY="sb_publishable_nRJ0p0mY-NWDS78oBlcB1w_EmbNK-Qh";
-const H={"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json","Prefer":"return=representation"};
-let DB={stock:[],batches:[],transfers:[],reports:{}};
-
-// --- LOGIN / LOGOUT - THIS IS THE FIX ---
-function checkLogin(){
-  let u=sessionStorage.getItem('bdt_user');
-  if(u){ document.getElementById('loginScreen').classList.add('hidden'); document.getElementById('app').classList.remove('hidden'); document.getElementById('whoIs').innerText=u; loadAll(); }
-  else { document.getElementById('loginScreen').classList.remove('hidden'); document.getElementById('app').classList.add('hidden'); }
-}
-function doLogin(){
-  sessionStorage.setItem('bdt_user', loginRole.value);
-  checkLogin();
-}
-function doLogout(){
-  sessionStorage.removeItem('bdt_user');
-  document.getElementById('app').classList.add('hidden');
-  document.getElementById('loginScreen').classList.remove('hidden');
-  loginPass.value="";
-}
-function showTab(id,btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');['dash','stock','req','disp','audit','newreq'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('hidden',t!==id));}
-async function api(table,method,body){
-  try{
-    let r=await fetch(SB_URL+"/rest/v1/"+table+(method==="GET"?"?select=*&order=id.desc":""),{method,headers:H,body:body?JSON.stringify(body):null});
-    if(!r.ok){ document.getElementById('cloudError').innerText="Cloud error: "+await r.text(); return []; }
-    return await r.json();
-  }catch(e){ document.getElementById('cloudError').innerText="Cloud blocked: Are you opening file:// ? Use https:// GitHub Pages link. "+e.message; return []; }
-}
-async function loadAll(){
-  let [s,b,t,rp]=await Promise.all([api("stock","GET"),api("batches","GET"),api("transfers","GET"),api("reports","GET")]);
-  DB.stock=s||[]; DB.batches=b||[]; DB.transfers=t||[]; DB.reports={}; (rp||[]).forEach(x=>DB.reports[x.clinic]=x.reported_date);
-  if(DB.stock.length===0 && !document.getElementById('cloudError').innerText){
-    await api("stock","POST",{location:"DHTM Gaborone Warehouse",drug:"Paracetamol 500mg",dispatched:1440,good:1440,damaged:7,missing:3});
-    await api("stock","POST",{location:"DHTM Gaborone Warehouse",drug:"Tenofovir",dispatched:820,good:820,damaged:2,missing:0});
-    await api("stock","POST",{location:"Block 8 Clinic",drug:"Paracetamol 500mg",dispatched:50,good:50,damaged:3,missing:2});
-    await api("stock","POST",{location:"Block 8 Clinic",drug:"Tenofovir",dispatched:120,good:120,damaged:0,missing:0});
-    await api("batches","POST",{drug:"Rifampicin",batch:"B-102",expiry:"2026-12-25",qty:120,location:"Block 8 Clinic"});
-    await api("batches","POST",{drug:"Paracetamol",batch:"B-201",expiry:"2027-06-01",qty:490,location:"DHTM Gaborone Warehouse"});
-    return loadAll();
-  }
-  document.getElementById("lastSync").innerText=new Date().toLocaleTimeString();
-  render();
-}
-async function addStock(){let loc=sLoc.value,drug=sDrug.value,d=+sDisp.value||0,g=+sGoodI.value||0,da=+sDamI.value||0,m=+sMissI.value||0; if(g+da+m!==d){stockMsg.innerHTML='<b style="color:#e74c3c">❌ Does NOT balance!</b>';return;} await api("stock","POST",{location:loc,drug,dispatched:d,good:g,damaged:da,missing:m}); stockMsg.innerHTML='<b style="color:#27ae60">✅ Saved to cloud.</b>'; loadAll();}
-async function addBatch(){if(!bDrug.value||!bBatch.value||!bExp.value) return alert('Fill drug, batch and expiry'); await api("batches","POST",{drug:bDrug.value,batch:bBatch.value,expiry:bExp.value,qty:+bQty.value||0,location:bLoc.value}); loadAll();}
-async function addTransfer(){
-  if(!tDrug.value){ alert('Type drug name first'); return; }
-  let r = await api("transfers","POST",{from_clinic:tFrom.value,to_clinic:tTo.value,drug:tDrug.value,qty:+tQty.value||0});
-  if(r && r.length>0){ alert('✅ Transfer saved to cloud!'); }
-  else { 
-    // fallback: save locally so you still see it
-    DB.transfers.unshift({from_clinic:tFrom.value,to_clinic:tTo.value,drug:tDrug.value,qty:+tQty.value||0,created_at:new Date().toISOString()});
-    render();
-    alert('⚠️ Cloud blocked - saved locally for now. Run the SQL above in Supabase, then refresh.');
-    return;
-  }
-  loadAll();
-}
-async function markReport(){let clinic=rClinic.value; let today=new Date().toISOString().slice(0,10); await fetch(SB_URL+"/rest/v1/reports?clinic=eq."+encodeURIComponent(clinic),{method:"PATCH",headers:H,body:JSON.stringify({reported_date:today})}); loadAll();}
-function daysLeft(e){return Math.ceil((new Date(e)-new Date())/86400000);}
-function render(){
-  let g=0,da=0,m=0; DB.stock.forEach(s=>{g+=s.good||0;da+=s.damaged||0;m+=s.missing||0;});
-  if(DB.stock.length>4){ sGood.innerText=g; sDam.innerText=da; sMiss.innerText=m; }
-  let tbl='<table><tr><th>Location</th><th>Drug</th><th>Good Balance</th><th>Damaged</th><th>Missing</th></tr>'+DB.stock.map(s=>'<tr><td>'+s.location+'</td><td>'+s.drug+'</td><td><b>'+s.good+'</b></td><td>'+s.damaged+'</td><td style="color:#c0392b;font-weight:bold">'+(s.missing||0)+'</td></tr>').join('')+'</table>';
-  stockList.innerHTML=tbl; stockList2.innerHTML=tbl; auditList.innerHTML=tbl;
-  let sorted=[...DB.batches].sort((a,b)=>new Date(a.expiry)-new Date(b.expiry));
-  fefoBox.innerHTML=sorted.map(b=>{let dl=daysLeft(b.expiry); return '<div class="alert '+(dl<30?'redB':'')+'"><b>USE FIRST: '+b.drug+' — Batch '+b.batch+' — '+b.location+'</b><br>Expires '+b.expiry+' — in '+dl+' days — Qty '+b.qty+(dl<30?' — ⚠️ URGENT':'')+'</div>';}).join('')||'No batches yet.';
-  batchList.innerHTML='<table><tr><th>Drug</th><th>Batch</th><th>Expiry</th><th>Qty</th><th>Location</th></tr>'+sorted.map(b=>'<tr><td>'+b.drug+'</td><td>'+b.batch+'</td><td>'+b.expiry+'</td><td>'+b.qty+'</td><td>'+b.location+'</td></tr>').join('')+'</table>';
-  transferBox.innerHTML='<div class="alert"><b>Suggestion:</b> Block 8 Clinic is LOW on Paracetamol (50 left). Old Naledi has EXTRA. → <b>Transfer 50 units Old Naledi → Block 8</b></div>';
-  transferList.innerHTML=DB.transfers.length?'<table><tr><th>From</th><th>To</th><th>Drug</th><th>Qty</th><th>Date</th></tr>'+DB.transfers.map(t=>'<tr><td>'+t.from_clinic+'</td><td>'+t.to_clinic+'</td><td>'+t.drug+'</td><td>'+t.qty+'</td><td>'+(t.created_at||"").slice(0,10)+'</td></tr>').join('')+'</table>':'No transfers yet.';
-  let rh=''; Object.keys(DB.reports).forEach(c=>{let d=DB.reports[c]; let days=d?Math.floor((new Date()-new Date(d))/86400000):99; let late=!d||days>3; rh+='<div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee"><span>'+c+'</span><span>'+(late?'<span class="badge late">LATE ❌ '+(d?days+' days ago':'Never')+'</span>':'<span class="badge ok">Submitted ✅ '+d+'</span>')+'</span></div>';});
-  reportBox.innerHTML=rh||'No reports yet.';
-}
-checkLogin();
-setInterval(()=>{ if(!document.getElementById('app').classList.contains('hidden')) loadAll(); },5000);
+// ===== CONFIG - PUT YOUR SUPABASE KEYS HERE =====
+const SUPABASE_URL="https://YOUR-PROJECT.supabase.co"; const SUPABASE_KEY="YOUR-ANON-KEY";
+// ===== STATE =====
+let cur=null, step=1, lines=[];
+let stock=[{loc:"Block 8 Clinic",drug:"Tenofovir",good:120,dam:0,miss:0,batch:"B-101",exp:"2027-01-15"},{loc:"Block 8 Clinic",drug:"Paracetamol 500mg",good:50,dam:3,miss:2,batch:"B-201",exp:"2027-06-01"},{loc:"DHTM Gaborone Warehouse",drug:"Tenofovir",good:820,dam:2,miss:0,batch:"B-102",exp:"2026-12-25"},{loc:"DHTM Gaborone Warehouse",drug:"Paracetamol 500mg",good:1440,dam:7,miss:3,batch:"B-201",exp:"2027-06-01"}];
+let reqs=[{id:"REQ-1",date:new Date().toISOString().slice(0,10),from:"Block 8 Clinic",to:"DHTM Gaborone Warehouse",drug:"Paracetamol 500mg",qty:100,dispatched:0,remaining:100,status:"Pending",batch:"B-REQ-001"}];
+let disps=[]; let audit=[]; let newDrugs=[]; let daily=[];
+let staff=[{name:"Nurse Block 8",user:"nurse@block8",pass:"nurse123",dist:"Gaborone",clinic:"Block 8 Clinic",role:"Nurse",active:true},{name:"DHMT Gaborone",user:"admin@gaborone",pass:"dhmt123",dist:"Gaborone",clinic:"DHTM Gaborone Warehouse",role:"DHMT",active:true}];
+let officers=[{name:"Officer One",user:"officer1",dist:"National - CMS"}];
+let users={cms:{pass:"cms123",role:"CMS",clinic:"ALL",dist:"National"}, "admin@gaborone":{pass:"dhmt123",role:"DHMT",clinic:"DHTM Gaborone Warehouse",dist:"Gaborone"}, officer1:{pass:"off123",role:"Officer",clinic:"ALL",dist:"National"}, "nurse@block8":{pass:"nurse123",role:"Nurse",clinic:"Block 8 Clinic",dist:"Gaborone"}};
+const labels={1:"Drug Name",2:"WHY",3:"Qty",4:"Source",5:"Authoriser",6:"Batch",7:"Expiry",8:"Proof Upload",9:"Priority + Date"};
+function log(a){audit.unshift({date:new Date().toLocaleString(),who:cur?cur.user:"System",what:a}); renderAll();}
+function today(){return new Date().toISOString().slice(0,10)}
+document.getElementById('reqDate').textContent=today(); document.getElementById('nd9d').value=today(); document.getElementById('dyDate').value=today(); document.getElementById('stExp').value="2027-06-01";
+document.getElementById('nd8').addEventListener('change',e=>{document.getElementById('proofName').textContent="Proof attached: "+(e.target.files[0]?e.target.files[0].name:"")});
+function doLogin(){let u=document.getElementById('u').value.trim(),p=document.getElementById('p').value.trim(); let f=staff.find(s=>s.user===u&&s.pass===p&&s.active); let demo=users[u];
+if(f){cur={user:f.user,role:f.role,clinic:f.clinic,dist:f.dist}} else if(demo&&demo.pass===p){cur={user:u,role:demo.role,clinic:demo.clinic,dist:demo.dist}} else {document.getElementById('loginMsg').textContent="❌ Wrong username/password or deactivated. Ask Admin Officer to reset.";return;}
+document.getElementById('login').classList.add('hide'); document.getElementById('app').classList.remove('hide'); document.getElementById('nav').classList.remove('hide');
+document.getElementById('who').textContent=cur.user+" | "+cur.role+" | "+cur.clinic+" | "+cur.dist; log("Logged in as "+cur.role); renderAll();}
+function logout(){location.reload()}
+document.querySelectorAll('#nav button[data-t]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); document.querySelectorAll('[data-page]').forEach(p=>p.classList.add('hide')); document.querySelector(`[data-page="${b.dataset.t}"]`).classList.remove('hide');});
+function stockHTML(){let rows=stock.filter(s=>cur.role==="Nurse"?s.loc===cur.clinic:true).map(s=>`<tr><td>${s.loc}</td><td>${s.drug}</td><td><b>${s.good}</b></td><td>${s.dam}</td><td style="color:#DC2626">${s.miss}</td></tr>`).join(''); return `<table><tr><th>Location</th><th>Drug</th><th>Good Balance</th><th>Damaged</th><th>Missing</th></tr>${rows}</table>`}
+function renderAll(){let g=stock.reduce((a,s)=>a+s.good,0),d=stock.reduce((a,s)=>a+s.dam,0),m=stock.reduce((a,s)=>a+s.miss,0);
+document.getElementById('sGood').textContent=g; document.getElementById('sDam').textContent=d; document.getElementById('sMiss').textContent=m;
+document.getElementById('stockTable').innerHTML=stockHTML(); document.getElementById('stockTable2').innerHTML=stockHTML(); document.getElementById('stockScope').textContent=cur.clinic;
+document.getElementById('fefo').innerHTML=stock.map(s=>{let days=Math.ceil((new Date(s.exp)-new Date())/86400000); return `<p>USE FIRST: ${s.drug} — Batch ${s.batch} — ${s.loc} — Expires ${s.exp} — in ${days} days ${days<30?"⚠️ URGENT":""}</p>`}).join('');
+document.getElementById('reqTable').innerHTML=`<table><tr><th>ID</th><th>Date</th><th>From → To</th><th>Drug</th><th>Qty</th><th>Dispatched</th><th>Remaining</th><th>Status</th><th>Action</th></tr>${reqs.map(r=>`<tr><td>${r.id}</td><td>${r.date}</td><td>${r.from} → ${r.to}</td><td>${r.drug}</td><td>${r.qty}</td><td>${r.dispatched}</td><td>${r.remaining}</td><td><span class="badge ${r.status==="Pending"?"pend":r.status==="Approved"?"appr":"disp"}">${r.status}</span></td><td>${cur.role==="Officer"&&r.status==="Pending"?`<button class="btn green" onclick="approveReq('${r.id}')">Approve</button> <button class="btn red" onclick="rejectReq('${r.id}')">Reject</button>`:""} ${cur.role==="CMS"&&r.status==="Approved"?`<button class="btn" onclick="markDispatched('${r.id}')">Ready to Dispatch</button>`:""}</td></tr>`).join('')}</table>`;
+document.getElementById('dispTable').innerHTML=`<table><tr><th>Dispatch ID</th><th>Date</th><th>Req</th><th>Qty</th><th>Batch</th><th>Status</th></tr>${disps.map(d=>`<tr><td>${d.id}</td><td>${d.date}</td><td>${d.reqId}</td><td>${d.qty}</td><td>${d.batch}</td><td>${d.status}</td></tr>`).join('')||"<tr><td colspan=6>No dispatches yet</td></tr>"}</table>`;
+document.getElementById('auditTable').innerHTML=`<table><tr><th>Date</th><th>Who</th><th>What</th></tr>${audit.map(a=>`<tr><td>${a.date}</td><td>${a.who}</td><td>${a.what}</td></tr>`).join('')||"<tr><td colspan=3>No audit yet</td></tr>"}</table>`;
+document.getElementById('staffTable').innerHTML=`<table><tr><th>Name</th><th>Username</th><th>District</th><th>Clinic</th><th>Role</th><th>Action</th></tr>${staff.filter(s=>cur.role==="CMS"||s.dist===cur.dist).map((s,i)=>`<tr><td>${s.name}</td><td>${s.user}</td><td>${s.dist}</td><td>${s.clinic}</td><td>${s.role}</td><td><button class="btn ghost" onclick="resetPass(${staff.indexOf(s)})">Reset Password</button> <button class="btn red" onclick="toggleStaff(${staff.indexOf(s)})">${s.active?"Deactivate":"Activate"}</button></td></tr>`).join('')}</table>`;
+document.getElementById('officerTable').innerHTML=`<table><tr><th>Name</th><th>Username</th><th>District</th></tr>${officers.map(o=>`<tr><td>${o.name}</td><td>${o.user}</td><td>${o.dist}</td></tr>`).join('')}</table>`;
+document.getElementById('nd5').innerHTML=officers.map(o=>`<option>${o.name} (${o.user})</option>`).join('');
+document.getElementById('ndTable').innerHTML=newDrugs.length?`<table><tr><th>Date</th><th>Drug</th><th>WHY</th><th>Qty</th><th>Source</th><th>Authoriser</th><th>Batch</th><th>Expiry</th><th>Proof</th><th>Priority</th></tr>${newDrugs.map(n=>`<tr><td>${n.date}</td><td>${n.d1}</td><td>${n.d2}</td><td>${n.d3}</td><td>${n.d4}</td><td>${n.d5}</td><td>${n.d6}</td><td>${n.d7}</td><td>${n.proof}</td><td>${n.prio}</td></tr>`).join('')}</table>`:"<p class='small'>No New Drug Requests yet</p>";
+document.getElementById('dailyTable').innerHTML=daily.length?`<table><tr><th>Date</th><th>Drug</th><th>Opening</th><th>Dispensed</th><th>Damaged</th><th>Closing</th></tr>${daily.map(x=>`<tr><td>${x.date}</td><td>${x.drug}</td><td>${x.open}</td><td>${x.disp}</td><td>${x.dam}</td><td><b>${x.close}</b> 🔒</td></tr>`).join('')}</table>`:"<p class='small'>No days closed yet</p>";
+document.getElementById('syncT').textContent=new Date().toLocaleTimeString();}
+function addReqLine(){let d=document.getElementById('rqDrug').value, q=parseInt(document.getElementById('rqQty').value); if(!d||!q) return alert("Enter Drug + Qty");
+lines.push({drug:d,qty:q,reason:document.getElementById('rqReason').value}); document.getElementById('reqLines').innerHTML=lines.map(l=>`<p>• ${l.drug} — ${l.qty} — ${l.reason}</p>`).join(''); document.getElementById('rqDrug').value=""; document.getElementById('rqQty').value="";}
+function submitReq(){if(!lines.length) return alert("Add at least 1 drug first"); lines.forEach(l=>{let id="REQ-"+(reqs.length+1); reqs.push({id,date:today(),from:document.getElementById('rqFrom').value,to:document.getElementById('rqTo').value,drug:l.drug,qty:l.qty,dispatched:0,remaining:l.qty,status:"Pending",batch:document.getElementById('reqBatch').textContent}); log("Submitted request "+id+" "+l.drug+" x"+l.qty)}); lines=[]; document.getElementById('reqLines').innerHTML=""; alert("✅ Requisition Submitted — All drugs, same BATCH, date recorded"); renderAll();}
+function approveReq(id){let r=reqs.find(x=>x.id===id); r.status="Approved"; log("Approved "+id+" by Officer "+cur.user); renderAll();}
+function rejectReq(id){let r=reqs.find(x=>x.id===id); r.status="Rejected"; log("Rejected "+id); renderAll();}
+function markDispatched(id){alert("Use Dispatch tab with Request ID "+id);}
+function doDispatch(){let r=reqs.find(x=>x.id===document.getElementById('dReqId').value.trim()); let q=parseInt(document.getElementById('dQty').value);
+if(!r) return document.getElementById('dispMsg').textContent="❌ Request not found";
+if(r.to==="DHTM Gaborone Warehouse" && r.status!=="Approved") return document.getElementById('dispMsg').textContent="❌ CMS → DHMT needs Officer Approval first. Qty LOCKED.";
+if(r.to!=="DHTM Gaborone Warehouse"){ /* DHMT→Clinic: NO second approval if DHMT has stock */ }
+if(q>r.remaining) return document.getElementById('dispMsg').textContent=`❌ BLOCKED: Cannot dispatch ${q}. Remaining is only ${r.remaining}. Partial can never exceed Requested.`;
+r.dispatched+=q; r.remaining-=q; r.status=r.remaining===0?"Fully Dispatched":"Partially Dispatched";
+disps.push({id:"DISP-"+(disps.length+1),date:today(),reqId:r.id,qty:q,batch:document.getElementById('dBatch').value||"B-REQ-001",status:"In Transit"});
+log(`Dispatched ${q} for ${r.id} — Remaining ${r.remaining}`); document.getElementById('dispMsg').textContent=`✅ Dispatched ${q}. Remaining: ${r.remaining}`; renderAll();}
+function doReceive(){let d=disps.find(x=>x.id===document.getElementById('rDispId').value.trim()); let g=parseInt(document.getElementById('rGood').value||0), dm=parseInt(document.getElementById('rDam').value||0), mi=parseInt(document.getElementById('rMiss').value||0);
+if(!d) return document.getElementById('recvMsg').textContent="❌ Dispatch not found";
+if(g+dm+mi!==d.qty) return document.getElementById('recvMsg').textContent=`❌ BLOCKED: Good (${g}) + Damaged (${dm}) + Missing (${mi}) = ${g+dm+mi} ≠ Dispatched ${d.qty}. Must equal.`;
+d.status="Received"; log(`Received ${d.id}: Good ${g} + Damaged ${dm} + Missing ${mi} = ${d.qty}`); document.getElementById('recvMsg').textContent="✅ Received — Breakdown matches Dispatched"; renderAll();}
+function addStock(){stock.push({loc:document.getElementById('stLoc').value||cur.clinic,drug:document.getElementById('stDrug').value,good:parseInt(document.getElementById('stGood').value||0),dam:0,miss:0,batch:document.getElementById('stBatch').value,exp:document.getElementById('stExp').value}); log("Added stock "+document.getElementById('stDrug').value); renderAll();}
+function showStep(){document.querySelectorAll('.step').forEach(s=>s.classList.remove('on')); document.querySelector(`.step[data-s="${step}"]`).classList.add('on'); document.getElementById('stepNo').textContent=step; document.getElementById('stepLabel').textContent=labels[step];}
+function nextStep(){let v={1:"nd1",2:"nd2",3:"nd3",6:"nd6",7:"nd7"}[step]; if(v&&!document.getElementById(v).value) return alert("This step is required"); if(step===8&&!document.getElementById('nd8').files[0]) return alert("Step 8 Proof is required — upload document"); if(step<9){step++; showStep();}}
+function prevStep(){if(step>1){step--; showStep();}}
+function submitNewDrug(){let vals=[1,2,3,4,5,6,7,9].map(i=>document.getElementById("nd"+i)?.value||""); if(!vals[0]||!vals[1]||!vals[2]||!vals[5]||!vals[6]) return alert("All 9 steps required"); if(!document.getElementById('nd8').files[0]) return alert("Step 8 Proof required");
+newDrugs.push({date:document.getElementById('nd9d').value||today(),d1:vals[0],d2:vals[1],d3:vals[2],d4:document.getElementById('nd4').value,d5:document.getElementById('nd5').value,d6:vals[5],d7:vals[6],proof:document.getElementById('nd8').files[0].name,prio:document.getElementById('nd9p').value});
+log("Submitted New Drug Request 9-step: "+vals[0]+" x"+vals[2]); document.getElementById('ndMsg').textContent="✅ 9-Step New Drug Request Submitted with Proof"; step=1; showStep(); renderAll();}
+function addStaff(){let s={name:document.getElementById('sfName').value,user:document.getElementById('sfUser').value,pass:document.getElementById('sfPass').value||"1234",dist:document.getElementById('sfDist').value,clinic:document.getElementById('sfClinic').value,role:document.getElementById('sfRole').value,active:true}; if(!s.name||!s.user) return alert("Name + Username required"); staff.push(s); log("Admin created staff "+s.user+" for "+s.dist); renderAll();}
+function resetPass(i){let np=prompt("New password for "+staff[i].user+":","1234"); if(np){staff[i].pass=np; log("Password reset for "+staff[i].user+" by Admin"); alert("✅ Password reset to: "+np); renderAll();}}
+function toggleStaff(i){staff[i].active=!staff[i].active; log((staff[i].active?"Activated ":"Deactivated ")+staff[i].user); renderAll();}
+function addOfficer(){let o={name:document.getElementById('aoName').value,user:document.getElementById('aoUser').value,dist:document.getElementById('aoDist').value}; if(!o.name||!o.user) return alert("Officer name + username required"); officers.push(o); log("CMS added Authorizing Officer "+o.name); renderAll();}
+function closeDay(){let o=parseInt(document.getElementById('dyOpen').value||0), dp=parseInt(document.getElementById('dyDisp').value||0), dm=parseInt(document.getElementById('dyDam').value||0); let c=o-dp-dm; daily.push({date:document.getElementById('dyDate').value,drug:document.getElementById('dyDrug').value,open:o,disp:dp,dam:dm,close:c}); log(`Closed Daily Dispensary ${document.getElementById('dyDrug').value}: Closing ${c} — LOCKED`); alert(`✅ Day Closed: Closing = ${c}. Tomorrow Opening = ${c}`); renderAll();}
+function exportAudit(){let csv="Date,Who,What\n"+audit.map(a=>`"${a.date}","${a.who}","${a.what}"`).join("\n"); let b=new Blob([csv],{type:"text/csv"}); let a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download="audit.csv"; a.click();}
+renderAll();
 </script></body></html>

@@ -1,36 +1,51 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Botswana Drug Tracker V1.0 — CMS</title>
-<style>*{box-sizing:border-box}body{font-family:Inter,system-ui,Arial;margin:0;background:#EDF2F7;color:#0F172A}
-header{background:#0A2540;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;background:#fff;color:#0F172A;font-family:Inter,system-ui,Arial}
+header{background:linear-gradient(90deg,#0A2540,#0E7C7B);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;width:100%}
 nav button{background:#fff;color:#0A2540;border:0;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;margin:2px}
-nav button.on{background:#0E7C7B;color:#fff}.wrap{max-width:1100px;margin:0 auto;padding:16px}
-.card{background:#fff;border-radius:14px;padding:18px;border:1px solid #E2E8F0;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}
+nav button.on{background:#0E7C7B;color:#fff}
+.wrap{width:100%;max-width:100%;margin:0;padding:20px}
+/* LOGIN - FULL WIDTH, NO GREY SIDES */
+.loginWrap{display:flex;min-height:calc(100vh - 48px);width:100%}
+.loginLeft{flex:1;background:linear-gradient(160deg,#0A2540 0%,#0A3A5A 40%,#0E7C7B 100%);color:#fff;padding:48px 40px;display:flex;flex-direction:column;justify-content:center}
+.loginLeft h1{font-size:42px;line-height:1.1;margin:0 0 16px}.loginLeft p{color:#E2E8F0;font-size:14px;line-height:1.6}
+.loginLeft hr{border:0;border-top:1px solid rgba(255,255,255,.2);margin:18px 0}
+.loginLeft b{color:#5EEAD4}
+.loginRight{flex:1;background:#fff;padding:48px 40px;display:flex;flex-direction:column;justify-content:center}
+.loginRight h2{font-size:32px;margin:0}.loginRight p{color:#64748B}
+.loginRight input{width:100%;padding:13px;margin:8px 0;border:1px solid #CBD5E1;border-radius:10px;font-size:15px}
+.btnLogin{width:100%;padding:13px;background:#0A2540;color:#fff;border:0;border-radius:10px;font-weight:700;cursor:pointer;font-size:15px}
+.btnForgot{width:100%;padding:13px;background:#EA580C;color:#fff;border:0;border-radius:10px;font-weight:700;cursor:pointer;font-size:15px;margin-top:10px}
+.demoCred{font-size:12px;color:#64748B;margin:8px 0}
+@media(max-width:800px){.loginWrap{flex-direction:column}.loginLeft,.loginRight{padding:28px 20px}}
+.card{background:#fff;border-radius:14px;padding:18px;border:1px solid #E2E8F0;margin-bottom:14px;width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;width:100%}@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}
 .stat{border-radius:12px;padding:16px;color:#fff}.stat b{font-size:28px;display:block}
-input,select,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #CBD5E1;border-radius:8px}
+input,select,textarea{padding:10px;margin:6px 0;border:1px solid #CBD5E1;border-radius:8px}
 button.btn{background:#0A2540;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer}
 button.green{background:#0E7C7B}button.red{background:#991B1B}button.ghost{background:#E2E8F0;color:#0A2540}
 table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0A2540;color:#fff;padding:8px;text-align:left}td{border-bottom:1px solid #E2E8F0;padding:8px}
 .badge{padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800}.pend{background:#FEF3C7}.appr{background:#DCFCE7}.rej{background:#FEE2E2}.disp{background:#DBEAFE}
 .step{display:none}.step.on{display:block}.small{font-size:12px;color:#475569}.flex{display:flex;gap:8px;flex-wrap:wrap}
-.hide{display:none!important}.loginBox{max-width:560px;margin:30px auto;background:#fff;border-radius:16px;padding:24px;border:1px solid #E2E8F0;text-align:center}
-.loginBox h1{font-size:26px;margin:0}.demo{background:#EDF2F7;border-radius:12px;padding:14px;text-align:left;font-size:13px;margin:12px 0}
-.rules{background:#FEF3C7;border-radius:12px;padding:14px;text-align:left;font-size:13px}</style></head><body>
-<header><div><b>💊 Botswana Drug Tracker V1.0</b> <span style="background:#22C55E;padding:3px 8px;border-radius:999px;font-size:11px">● CLOUD</span></div>
-<div id="who" class="small" style="color:#fff"></div>
-<nav id="nav" class="hide"><button data-t="dash" class="on">Dashboard</button><button data-t="stock">Stock</button><button data-t="req">Requests</button><button data-t="disp">Dispatch</button><button data-t="audit">Audit</button><button data-t="newdrug">New Drug Request</button><button data-t="staff" id="navStaff">Staff / Officers</button><button data-t="daily">Daily Dispensary</button><button onclick="logout()" style="background:#DC2626;color:#fff">Logout</button></nav></header>
+.hide{display:none!important}
+</style></head><body>
+<header><div><b>💊 CMS • Botswana Drug Tracker — CMS → DHMT → Clinic</b></div><div id="who" style="font-size:12px"></div>
+<nav id="nav" class="hide"><button data-t="dash" class="on">Dashboard</button><button data-t="stock">Stock</button><button data-t="req">Requests</button><button data-t="disp">Dispatch</button><button data-t="audit">Audit</button><button data-t="newdrug">New Drug Request</button><button data-t="staff" id="navStaff">Staff / Officers</button><button data-t="daily">Daily Dispensary</button><button onclick="changeOwnPassword()" style="background:#0E7C7B;color:#fff;border:0;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer">Change My Password</button><button onclick="logout()" style="background:#DC2626;color:#fff;border:0;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer">Logout</button></nav></header>
 
-<div class="wrap">
-<!-- LOGIN - KEEP EXACTLY AS SCREENSHOT -->
-<div id="login" class="loginBox"><div style="font-size:40px">💊</div><h1>Botswana Drug Tracker — Login</h1><p class="small">CMS → DHMT Warehouse → Clinic</p>
+<!-- LOGIN - EXACT AS YOUR PHOTO -->
+<div id="login" class="loginWrap">
+<div class="loginLeft"><h1>Every Drug.<br>Every Movement.<br>Accounted For.</h1><p>CMS → DHMT Warehouse → Clinic. Good / Damaged / Missing must always add up to Dispatched.</p><hr>
+<p>✓ <b>Authorizing Officer</b> approves every CMS request</p><hr>
+<p>✓ <b>Receive Breakdown</b> — Good to stock, Damaged + Missing to logs, never lost</p><hr>
+<p>✓ <b>DHMT sees</b> Warehouse + all its clinics' losses. Clinic sees only itself.</p>
+<p style="margin-top:24px;font-size:11px;opacity:.7">V1.0 • First Version for CMS • Presented by Ndiye I Fani</p></div>
+<div class="loginRight"><h2>Welcome Back</h2><p>Sign in to continue.</p><p class="demoCred">cms / cms123 &nbsp;|&nbsp; admin@gaborone / dhmt123 &nbsp;|&nbsp; officer1 / off123 &nbsp;|&nbsp; nurse@block8 / nurse123</p>
 <input id="u" placeholder="Username"><input id="p" type="password" placeholder="Password">
-<button class="btn" style="width:100%;padding:12px" onclick="doLogin()">Login →</button><p id="loginMsg" class="small"></p>
-<div class="demo"><b>🔑 Demo Logins</b><br>CMS: <b>cms</b> / cms123<br>DHMT: <b>admin@gaborone</b> / dhmt123<br>Officer: <b>officer1</b> / off123<br>Nurse: <b>nurse@block8</b> / nurse123<br><span class="small">Admin Officer uses DHMT login for their district. Staff created by Admin Officer login with their own username/password.</span></div>
-<div class="rules"><b>⚖️ Rules</b><br><b>CMS → DHMT:</b> Officer approves, Qty locked<br><b>DHMT → Clinic:</b> NO second approval<br><b>Receive:</b> Good + Damaged + Missing = Dispatched<br><b>Visibility:</b> DHMT sees Warehouse + Clinics, Clinic sees ONLY itself</div>
-<p class="small">V1.0 • First Version for CMS • Presented by Ndiye I Fani</p></div>
+<button class="btnLogin" onclick="doLogin()">Login →</button><button class="btnForgot" onclick="forgotPass()">Forgot Password?</button><p id="loginMsg" class="small"></p></div></div>
 
-<div id="app" class="hide">
+<div id="app" class="hide"><div class="wrap">
 <div data-page="dash"><div class="grid">
 <div class="stat" style="background:#0A2540"><span>Total Good In Stock</span><b id="sGood">2640</b></div>
 <div class="stat" style="background:#0E7C7B"><span>Total Damaged</span><b id="sDam">13</b></div>
@@ -42,10 +57,10 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0A2540;c
 
 <div data-page="stock" class="hide"><div class="card"><h3>Stock Overview</h3><div id="stockTable2"></div>
 <div id="stockSection"><h3 style="margin-top:16px">+ Add / Adjust Stock</h3><p id="stockRule" class="small" style="font-weight:700;color:#991B1B"></p>
-<div id="addStockBox" class="flex"><input id="stLoc" placeholder="Location"><input id="stDrug" placeholder="Drug"><input id="stGood" type="number" placeholder="Good Qty"><input id="stBatch" placeholder="Batch"><input id="stExp" type="date"></div>
-<button class="btn green" id="addStockBtn" onclick="addStock()">Add Stock</button></div></div></div>
+<div id="addStockBox" class="flex"><input id="stLoc" placeholder="Location" style="flex:1"><input id="stDrug" placeholder="Drug" style="flex:1"><input id="stGood" type="number" placeholder="Good Qty"><input id="stBatch" placeholder="Batch"><input id="stExp" type="date"></div>
+<button class="btn green" onclick="addStock()">Add Stock</button></div></div></div>
 
-<div data-page="req" class="hide"><div class="card"><h3>📝 New Requisition — Multiple Drugs, ONE Batch</h3>
+<div data-page="req" class="hide"><div class="card" id="reqFormCard"><h3>📝 New Requisition — Multiple Drugs, ONE Batch</h3>
 <p id="reqRule" class="small" style="font-weight:700;color:#991B1B"></p>
 <div class="flex"><select id="rqFrom"></select><select id="rqTo"></select><input id="rqDrug" placeholder="Drug"><input id="rqQty" type="number" placeholder="Qty"><input id="rqReason" placeholder="WHY / Reason"></div>
 <button class="btn" onclick="addReqLine()">+ Add Drug to Requisition</button><div id="reqLines"></div><p class="small">Batch: <b id="reqBatch">B-REQ-001</b> • Date: <span id="reqDate"></span></p>
@@ -66,15 +81,15 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0A2540;c
 
 <div data-page="newdrug" class="hide"><div class="card"><h3>🆕 New Drug Request — 9 Steps (All Required)</h3><p id="newDrugRule" class="small" style="font-weight:700;color:#991B1B"></p>
 <div id="newDrugForm"><p class="small">Step <span id="stepNo">1</span> / 9 • <span id="stepLabel">Drug Name</span></p>
-<div class="step on" data-s="1"><label>1. Drug Name</label><input id="nd1" placeholder="e.g. Amoxicillin 250mg"></div>
-<div class="step" data-s="2"><label>2. WHY — Reason</label><textarea id="nd2" placeholder="Why needed?"></textarea></div>
-<div class="step" data-s="3"><label>3. Qty</label><input id="nd3" type="number" placeholder="Quantity"></div>
-<div class="step" data-s="4"><label>4. Source</label><select id="nd4"><option>CMS</option><option>DHMT Gaborone Warehouse</option><option>Donation / Partner</option><option>Other District</option></select></div>
-<div class="step" data-s="5"><label>5. Authoriser</label><select id="nd5"></select></div>
-<div class="step" data-s="6"><label>6. Batch</label><input id="nd6" placeholder="Batch No."></div>
-<div class="step" data-s="7"><label>7. Expiry</label><input id="nd7" type="date"></div>
-<div class="step" data-s="8"><label>8. Proof — Upload Document</label><input id="nd8" type="file" accept=".pdf,.jpg,.png,.doc,.docx"><p class="small" id="proofName">No file yet — upload prescription / letter / invoice as proof</p></div>
-<div class="step" data-s="9"><label>9. Priority + Date</label><select id="nd9p"><option>Normal</option><option>Urgent</option><option>Emergency</option></select><input id="nd9d" type="date"></div>
+<div class="step on" data-s="1"><label>1. Drug Name</label><input id="nd1" placeholder="e.g. Amoxicillin 250mg" style="width:100%"></div>
+<div class="step" data-s="2"><label>2. WHY — Reason</label><textarea id="nd2" placeholder="Why needed?" style="width:100%"></textarea></div>
+<div class="step" data-s="3"><label>3. Qty</label><input id="nd3" type="number" placeholder="Quantity" style="width:100%"></div>
+<div class="step" data-s="4"><label>4. Source</label><select id="nd4" style="width:100%"><option>CMS</option><option>DHMT Gaborone Warehouse</option><option>Donation / Partner</option><option>Other District</option></select></div>
+<div class="step" data-s="5"><label>5. Authoriser</label><select id="nd5" style="width:100%"></select></div>
+<div class="step" data-s="6"><label>6. Batch</label><input id="nd6" placeholder="Batch No." style="width:100%"></div>
+<div class="step" data-s="7"><label>7. Expiry</label><input id="nd7" type="date" style="width:100%"></div>
+<div class="step" data-s="8"><label>8. Proof — Upload Document</label><input id="nd8" type="file" accept=".pdf,.jpg,.png,.doc,.docx" style="width:100%"><p class="small" id="proofName">No file yet — upload prescription / letter / invoice as proof</p></div>
+<div class="step" data-s="9"><label>9. Priority + Date</label><select id="nd9p" style="width:100%"><option>Normal</option><option>Urgent</option><option>Emergency</option></select><input id="nd9d" type="date" style="width:100%"></div>
 <div class="flex"><button class="btn ghost" onclick="prevStep()">← Back</button><button class="btn" onclick="nextStep()">Next →</button><button class="btn green" onclick="submitNewDrug()">Submit 9-Step Request ✓</button></div><p id="ndMsg" class="small"></p></div>
 <div id="ndTable"></div></div></div>
 
@@ -82,8 +97,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0A2540;c
 <div class="card" id="adminStaffCard"><h3>👥 Admin Officer — District Staff List</h3><p id="staffRule" class="small" style="font-weight:700;color:#991B1B"></p>
 <div class="flex"><input id="sfName" placeholder="Full Name"><input id="sfUser" placeholder="Username"><input id="sfPass" placeholder="Password"><select id="sfDist"><option>Gaborone</option><option>Francistown</option><option>Maun</option><option>Kanye</option></select><select id="sfClinic"><option>Block 8 Clinic</option><option>Old Naledi Clinic</option><option>DHTM Gaborone Warehouse</option><option>CMS</option></select><select id="sfRole"><option>Nurse</option><option>DHMT</option><option>Admin Officer</option></select></div>
 <button class="btn green" onclick="addStaff()">Create Staff</button><div id="staffTable"></div></div>
-<div class="card" id="officerCard"><h3>✅ Authorizing Officers (by CMS)</h3><p id="officerRule" class="small" style="font-weight:700;color:#991B1B"></p>
-<div class="flex"><input id="aoName" placeholder="Officer Name"><input id="aoUser" placeholder="Username e.g. officer1"><select id="aoDist"><option>Gaborone</option><option>National - CMS</option></select></div>
+<div class="card" id="officerCard"><h3>✅ Authorizing Officers (by CMS) — National - CMS ONLY</h3><p id="officerRule" class="small" style="font-weight:700;color:#991B1B"></p>
+<div class="flex"><input id="aoName" placeholder="Officer Name"><input id="aoUser" placeholder="Username e.g. officer3"><select id="aoDist"><option>National - CMS</option></select></div>
 <button class="btn" onclick="addOfficer()">Add Authorizing Officer</button><div id="officerTable"></div></div></div>
 
 <div data-page="daily" class="hide"><div class="card"><h3>🩺 Daily Dispensary</h3><p id="dailyRule" class="small" style="font-weight:700;color:#991B1B"></p><p class="small">Opening − Dispensed − Damaged = Closing. Day closes and locks. Tomorrow Opening = Today Closing.</p>
@@ -92,32 +107,33 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0A2540;c
 </div></div>
 
 <script>
-const SUPABASE_URL="https://YOUR-PROJECT.supabase.co"; const SUPABASE_KEY="YOUR-ANON-KEY";
 let cur=null, step=1, lines=[];
 let stock=[{loc:"Block 8 Clinic",drug:"Tenofovir",good:120,dam:0,miss:0,batch:"B-101",exp:"2027-01-15"},{loc:"Block 8 Clinic",drug:"Paracetamol 500mg",good:50,dam:3,miss:2,batch:"B-201",exp:"2027-06-01"},{loc:"DHTM Gaborone Warehouse",drug:"Tenofovir",good:820,dam:2,miss:0,batch:"B-102",exp:"2026-12-25"},{loc:"DHTM Gaborone Warehouse",drug:"Paracetamol 500mg",good:1440,dam:7,miss:3,batch:"B-201",exp:"2027-06-01"},{loc:"CMS - National Store",drug:"Paracetamol 500mg",good:5000,dam:0,miss:0,batch:"B-CMS-1",exp:"2027-12-01"}];
 let reqs=[{id:"REQ-1",date:new Date().toISOString().slice(0,10),from:"Block 8 Clinic",to:"DHTM Gaborone Warehouse",drug:"Paracetamol 500mg",qty:100,dispatched:0,remaining:100,status:"Pending",batch:"B-REQ-001",by:"nurse@block8"}];
 let disps=[]; let audit=[]; let newDrugs=[]; let daily=[];
 let staff=[{name:"Nurse Block 8",user:"nurse@block8",pass:"nurse123",dist:"Gaborone",clinic:"Block 8 Clinic",role:"Nurse",active:true},{name:"DHMT Gaborone",user:"admin@gaborone",pass:"dhmt123",dist:"Gaborone",clinic:"DHTM Gaborone Warehouse",role:"DHMT",active:true}];
-let officers=[{name:"Officer One",user:"officer1",dist:"National - CMS"}];
-let users={cms:{pass:"cms123",role:"CMS",clinic:"ALL",dist:"National"}, "admin@gaborone":{pass:"dhmt123",role:"DHMT",clinic:"DHTM Gaborone Warehouse",dist:"Gaborone"}, officer1:{pass:"off123",role:"Officer",clinic:"ALL",dist:"National"}, "nurse@block8":{pass:"nurse123",role:"Nurse",clinic:"Block 8 Clinic",dist:"Gaborone"}};
+let officers=[{name:"Officer One",user:"officer1",dist:"National - CMS"},{name:"Mothusi",user:"officer2",dist:"National - CMS"}];
+let users={cms:{pass:"cms123",role:"CMS",clinic:"ALL",dist:"National"}, "admin@gaborone":{pass:"dhmt123",role:"DHMT",clinic:"DHTM Gaborone Warehouse",dist:"Gaborone"}, officer1:{pass:"off123",role:"Officer",clinic:"ALL",dist:"National"}, officer2:{pass:"off123",role:"Officer",clinic:"ALL",dist:"National"}, "nurse@block8":{pass:"nurse123",role:"Nurse",clinic:"Block 8 Clinic",dist:"Gaborone"}};
+let oaPass={};
 const labels={1:"Drug Name",2:"WHY",3:"Qty",4:"Source",5:"Authoriser",6:"Batch",7:"Expiry",8:"Proof Upload",9:"Priority + Date"};
 function log(a){audit.unshift({date:new Date().toLocaleString(),who:cur?cur.user:"System",what:a});}
 function today(){return new Date().toISOString().slice(0,10)}
 document.getElementById('reqDate').textContent=today(); document.getElementById('nd9d').value=today(); document.getElementById('dyDate').value=today(); document.getElementById('stExp').value="2027-06-01";
 document.getElementById('nd8').addEventListener('change',e=>{document.getElementById('proofName').textContent="Proof attached: "+(e.target.files[0]?e.target.files[0].name:"")});
-function doLogin(){let u=document.getElementById('u').value.trim(),p=document.getElementById('p').value.trim(); let f=staff.find(s=>s.user===u&&s.pass===p&&s.active); let demo=users[u];
-if(f){cur={user:f.user,role:f.role,clinic:f.clinic,dist:f.dist}} else if(demo&&demo.pass===p){cur={user:u,role:demo.role,clinic:demo.clinic,dist:demo.dist}} else {document.getElementById('loginMsg').textContent="❌ Wrong Username or Password";return;}
+function getPass(u){ if(oaPass[u]) return oaPass[u]; if(users[u]) return users[u].pass; let s=staff.find(x=>x.user===u); return s?s.pass:null; }
+function doLogin(){let u=document.getElementById('u').value.trim(),p=document.getElementById('p').value.trim(); let f=staff.find(s=>s.user===u&&s.active); let real=getPass(u);
+if(f && f.pass===p){cur={user:f.user,role:f.role,clinic:f.clinic,dist:f.dist}} else if(real && real===p && users[u]){cur={user:u,role:users[u].role,clinic:users[u].clinic,dist:users[u].dist}} else if(real && real===p && officers.find(o=>o.user===u)){cur={user:u,role:"Officer",clinic:"ALL",dist:"National"}} else {document.getElementById('loginMsg').textContent="Wrong Username or Password.";return;}
 document.getElementById('login').classList.add('hide'); document.getElementById('app').classList.remove('hide'); document.getElementById('nav').classList.remove('hide');
-document.getElementById('who').textContent=cur.user+" | "+cur.role+" | "+cur.clinic+" | "+cur.dist; log("Logged in as "+cur.role); applyLocks(); renderAll();}
+document.getElementById('who').textContent=cur.user+" | "+cur.role+" | "+cur.clinic; log("Logged in as "+cur.role); applyLocks(); renderAll();}
 function logout(){location.reload()}
 document.querySelectorAll('#nav button[data-t]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); document.querySelectorAll('[data-page]').forEach(p=>p.classList.add('hide')); document.querySelector(`[data-page="${b.dataset.t}"]`).classList.remove('hide');});
 function applyLocks(){lockRequestRoute(); lockStock(); lockNewDrug(); lockStaffPage(); lockDaily(); lockDispatch(); lockNav();}
 function lockNav(){let s=document.getElementById('navStaff'); if(cur.role==="Nurse"||cur.role==="Officer"){s.style.display="none";} else {s.style.display="inline-block";}}
-function lockRequestRoute(){let f=document.getElementById('rqFrom'),t=document.getElementById('rqTo'),m=document.getElementById('reqRule'); if(!cur) return;
-if(cur.role==="Nurse"){f.innerHTML=`<option>${cur.clinic}</option>`; t.innerHTML=`<option>DHTM Gaborone Warehouse</option>`; m.textContent="✔ "+cur.clinic+" → DHMT ONLY. You cannot request for another clinic or from CMS.";}
-else if(cur.role==="DHMT"){f.innerHTML=`<option>DHTM Gaborone Warehouse</option>`; t.innerHTML=`<option>CMS</option>`; m.textContent="✔ DHMT Warehouse → CMS ONLY.";}
-else if(cur.role==="CMS"){f.innerHTML=`<option>CMS</option>`; t.innerHTML=`<option>DHMT</option>`; m.textContent="✔ CMS view — CMS does not request for clinics.";}
-else {f.innerHTML=`<option>Block 8 Clinic</option>`; t.innerHTML=`<option>DHTM Gaborone Warehouse</option>`; m.textContent="✔ Officer view only.";}}
+function lockRequestRoute(){let f=document.getElementById('rqFrom'),t=document.getElementById('rqTo'),m=document.getElementById('reqRule'),form=document.getElementById('reqFormCard'); if(!cur) return;
+if(cur.role==="Nurse"){form.style.display="block"; f.innerHTML=`<option>${cur.clinic}</option>`; t.innerHTML=`<option>DHTM Gaborone Warehouse</option>`; m.textContent="✔ "+cur.clinic+" → DHMT ONLY. You cannot request for another clinic or from CMS.";}
+else if(cur.role==="DHMT"){form.style.display="block"; f.innerHTML=`<option>DHTM Gaborone Warehouse</option>`; t.innerHTML=`<option>CMS</option>`; m.textContent="✔ DHMT Warehouse → CMS ONLY.";}
+else if(cur.role==="CMS"){form.style.display="none"; m.textContent="";}
+else {form.style.display="none";}}
 function lockStock(){let sec=document.getElementById('stockSection'),loc=document.getElementById('stLoc'),msg=document.getElementById('stockRule'); if(!cur) return;
 if(cur.role==="Nurse"||cur.role==="Officer"){sec.style.display="none"; return;} sec.style.display="block";
 if(cur.role==="CMS"){loc.value="CMS - National Store"; loc.readOnly=true; msg.textContent="✔ CMS: Only CMS - National Store. Cannot edit Block 8 or DHMT stock.";}
@@ -126,17 +142,17 @@ function lockNewDrug(){let form=document.getElementById('newDrugForm'),msg=docum
 if(cur.role==="Nurse"||cur.role==="DHMT"){form.style.display="block"; msg.textContent="✔ You can create a New Drug Request — all 9 steps required.";}
 else {form.style.display="none"; msg.textContent="✔ CMS / Officer view only: You can SEE requests below, but you cannot CREATE one.";}}
 function lockStaffPage(){let sc=document.getElementById('adminStaffCard'),oc=document.getElementById('officerCard'),sm=document.getElementById('staffRule'),om=document.getElementById('officerRule'); if(!cur) return;
-if(cur.role==="CMS"){sc.style.display="none"; oc.style.display="block"; om.textContent="✔ CMS: You manage Authorizing Officers ONLY. You do NOT create district staff.";}
+if(cur.role==="CMS"){sc.style.display="none"; oc.style.display="block"; om.textContent="✔ CMS: You manage Authorizing Officers ONLY (National - CMS). You do NOT create district staff.";}
 else if(cur.role==="DHMT"){sc.style.display="block"; oc.style.display="none"; sm.textContent="✔ Admin Officer (DHMT): You manage ONLY your district ("+cur.dist+") staff. You do NOT manage Officers.";}
 else {sc.style.display="none"; oc.style.display="none";}}
 function lockDaily(){let form=document.getElementById('dailyForm'),msg=document.getElementById('dailyRule'); if(!cur) return;
 if(cur.role==="Nurse"){form.style.display="block"; msg.textContent="✔ You are at "+cur.clinic+" — you can close YOUR day only.";}
 else {form.style.display="none"; msg.textContent="✔ "+cur.role+" view only: You can SEE daily sheets, but you cannot close a clinic's day.";}}
-function lockDispatch(){let card=document.getElementById('dispatchCard'),msg=document.getElementById('dispatchRule'),rm=document.getElementById('receiveRule'); if(!cur) return;
-if(cur.role==="Nurse"){card.style.display="none"; rm.textContent="✔ Nurse: You only RECEIVE. You cannot dispatch. You can only receive dispatches TO "+cur.clinic+".";}
-else if(cur.role==="CMS"){card.style.display="block"; msg.textContent="✔ CMS: You dispatch ONLY CMS → DHMT, approved requests only."; rm.textContent="✔ CMS never receives.";}
-else if(cur.role==="DHMT"){card.style.display="block"; msg.textContent="✔ DHMT: You dispatch ONLY DHMT → Clinic, no second approval if you have stock."; rm.textContent="✔ DHMT: You can only receive dispatches TO DHMT Warehouse from CMS.";}
-else {card.style.display="none"; rm.textContent="✔ Officer view only.";}}
+function lockDispatch(){let card=document.getElementById('dispatchCard'),msg=document.getElementById('dispatchRule'),rm=document.getElementById('receiveRule'),rc=document.getElementById('receiveCard'); if(!cur) return;
+if(cur.role==="Nurse"){card.style.display="none"; rc.style.display="block"; rm.textContent="✔ Nurse: You only RECEIVE. You cannot dispatch. You can only receive dispatches TO "+cur.clinic+".";}
+else if(cur.role==="CMS"){card.style.display="block"; msg.textContent="✔ CMS: You dispatch ONLY CMS → DHMT, approved requests only."; rc.style.display="none";}
+else if(cur.role==="DHMT"){card.style.display="block"; msg.textContent="✔ DHMT: You dispatch ONLY DHMT → Clinic, no second approval if you have stock."; rc.style.display="block"; rm.textContent="✔ DHMT: You can only receive dispatches TO DHMT Warehouse from CMS.";}
+else {card.style.display="none"; rc.style.display="none";}}
 function stockHTML(){let rows=stock.filter(s=>cur.role==="Nurse"?s.loc===cur.clinic:cur.role==="DHMT"?(s.loc.includes("Gaborone")||s.loc.includes("Clinic")):true).map(s=>`<tr><td>${s.loc}</td><td>${s.drug}</td><td><b>${s.good}</b></td><td>${s.dam}</td><td style="color:#DC2626">${s.miss}</td></tr>`).join(''); return `<table><tr><th>Location</th><th>Drug</th><th>Good</th><th>Damaged</th><th>Missing</th></tr>${rows}</table>`}
 function renderAll(){applyLocks(); let g=stock.reduce((a,s)=>a+s.good,0),d=stock.reduce((a,s)=>a+s.dam,0),m=stock.reduce((a,s)=>a+s.miss,0);
 document.getElementById('sGood').textContent=g; document.getElementById('sDam').textContent=d; document.getElementById('sMiss').textContent=m;
@@ -145,8 +161,8 @@ document.getElementById('fefo').innerHTML=stock.map(s=>{let days=Math.ceil((new 
 document.getElementById('reqTable').innerHTML=`<table><tr><th>ID</th><th>Date</th><th>From → To</th><th>Drug</th><th>Qty</th><th>Dispatched</th><th>Remaining</th><th>Status</th><th>Action</th></tr>${reqs.map(r=>`<tr><td>${r.id}</td><td>${r.date}</td><td>${r.from} → ${r.to}</td><td>${r.drug}</td><td>${r.qty}</td><td>${r.dispatched}</td><td>${r.remaining}</td><td><span class="badge ${r.status==="Pending"?"pend":r.status==="Approved"?"appr":"disp"}">${r.status}</span></td><td>${cur.role==="Officer"&&r.status==="Pending"?`<button class="btn green" onclick="approveReq('${r.id}')">Approve</button> <button class="btn red" onclick="rejectReq('${r.id}')">Reject</button>`:""}</td></tr>`).join('')}</table>`;
 document.getElementById('dispTable').innerHTML=`<table><tr><th>Date</th><th>Dispatch ID</th><th>From → To</th><th>Drug</th><th>Qty</th><th>Batch</th><th>By</th><th>Status</th></tr>${disps.map(x=>`<tr><td>${x.date}</td><td>${x.id}</td><td>${x.from} → ${x.to}</td><td>${x.drug}</td><td>${x.qty}</td><td>${x.batch}</td><td>${x.by}</td><td>${x.status}</td></tr>`).join('')||"<tr><td colspan=8>No dispatches yet</td></tr>"}</table>`;
 document.getElementById('auditTable').innerHTML=`<table><tr><th>Date</th><th>Who</th><th>What</th></tr>${audit.map(a=>`<tr><td>${a.date}</td><td>${a.who}</td><td>${a.what}</td></tr>`).join('')||"<tr><td colspan=3>No audit yet</td></tr>"}</table>`;
-document.getElementById('staffTable').innerHTML=`<table><tr><th>Name</th><th>Username</th><th>District</th><th>Clinic</th><th>Role</th><th>Action</th></tr>${staff.filter(s=>cur.role==="CMS"||s.dist===cur.dist).map(s=>`<tr><td>${s.name}</td><td>${s.user}</td><td>${s.dist}</td><td>${s.clinic}</td><td>${s.role}</td><td><button class="btn ghost" onclick="resetPass(${staff.indexOf(s)})">Reset Password</button> <button class="btn red" onclick="toggleStaff(${staff.indexOf(s)})">${s.active?"Deactivate":"Activate"}</button></td></tr>`).join('')}</table>`;
-document.getElementById('officerTable').innerHTML=`<table><tr><th>Name</th><th>Username</th><th>District</th></tr>${officers.map(o=>`<tr><td>${o.name}</td><td>${o.user}</td><td>${o.dist}</td></tr>`).join('')}</table>`;
+document.getElementById('staffTable').innerHTML=`<table><tr><th>Name</th><th>Username</th><th>District</th><th>Clinic</th><th>Role</th><th>Action</th></tr>${staff.filter(s=>cur.role==="CMS"||s.dist===cur.dist).map(s=>`<tr><td>${s.name}</td><td>${s.user}</td><td>${s.dist}</td><td>${s.clinic}</td><td>${s.role}</td><td><button class="btn ghost" onclick="recoverLogin('${s.user}')">Recover Login</button> <button class="btn ghost" onclick="resetPass(${staff.indexOf(s)})">Reset Password</button> <button class="btn red" onclick="toggleStaff(${staff.indexOf(s)})">${s.active?"Deactivate":"Activate"}</button></td></tr>`).join('')}</table>`;
+document.getElementById('officerTable').innerHTML=`<table><tr><th>Name</th><th>Username</th><th>District</th><th>Action</th></tr>${officers.map((o,i)=>`<tr><td>${o.name}</td><td>${o.user}</td><td>${o.dist}</td><td>${cur.role==="CMS"?`<button class="btn ghost" onclick="recoverLogin('${o.user}')">Recover Login</button> <button class="btn red" onclick="deleteOfficer(${i})">Delete AO</button>`:""}</td></tr>`).join('')}</table>`;
 document.getElementById('nd5').innerHTML=officers.map(o=>`<option>${o.name} (${o.user})</option>`).join('');
 document.getElementById('ndTable').innerHTML=newDrugs.length?`<table><tr><th>Date</th><th>Drug</th><th>WHY</th><th>Qty</th><th>Source</th><th>Authoriser</th><th>Batch</th><th>Expiry</th><th>Proof</th><th>Priority</th></tr>${newDrugs.map(n=>`<tr><td>${n.date}</td><td>${n.d1}</td><td>${n.d2}</td><td>${n.d3}</td><td>${n.d4}</td><td>${n.d5}</td><td>${n.d6}</td><td>${n.d7}</td><td>${n.proof}</td><td>${n.prio}</td></tr>`).join('')}</table>`:"<p class='small'>No New Drug Requests yet</p>";
 document.getElementById('dailyTable').innerHTML=daily.length?`<table><tr><th>Date</th><th>Drug</th><th>Opening</th><th>Dispensed</th><th>Damaged</th><th>Closing</th></tr>${daily.map(x=>`<tr><td>${x.date}</td><td>${x.drug}</td><td>${x.open}</td><td>${x.disp}</td><td>${x.dam}</td><td><b>${x.close}</b> 🔒</td></tr>`).join('')}</table>`:"<p class='small'>No days closed yet</p>";}
@@ -157,7 +173,7 @@ function approveReq(id){let r=reqs.find(x=>x.id===id); r.status="Approved"; log(
 function rejectReq(id){let r=reqs.find(x=>x.id===id); r.status="Rejected"; log("Rejected "+id); renderAll();}
 function doDispatch(){if(cur.role==="Nurse"||cur.role==="Officer") return document.getElementById('dispMsg').textContent="❌ BLOCKED: Nurse/Officer cannot dispatch";
 let r=reqs.find(x=>x.id===document.getElementById('dReqId').value.trim()); let q=parseInt(document.getElementById('dQty').value); if(!r) return document.getElementById('dispMsg').textContent="❌ Request not found";
-if(cur.role==="CMS" && r.from!=="CMS" && r.to!=="DHTM Gaborone Warehouse") return document.getElementById('dispMsg').textContent="❌ CMS can only dispatch CMS → DHMT";
+if(cur.role==="CMS" && r.to!=="DHTM Gaborone Warehouse") return document.getElementById('dispMsg').textContent="❌ CMS can only dispatch CMS → DHMT";
 if(cur.role==="DHMT" && r.from!=="DHTM Gaborone Warehouse") return document.getElementById('dispMsg').textContent="❌ DHMT can only dispatch DHMT → Clinic";
 if(r.to==="DHTM Gaborone Warehouse" && r.status!=="Approved") return document.getElementById('dispMsg').textContent="❌ CMS → DHMT needs Officer Approval first. Qty LOCKED.";
 if(q>r.remaining) return document.getElementById('dispMsg').textContent=`❌ BLOCKED: Cannot dispatch ${q}. Remaining is only ${r.remaining}.`;
@@ -187,7 +203,13 @@ function addStaff(){if(cur.role!=="DHMT") return alert("BLOCKED: Only Admin Offi
 let s={name:document.getElementById('sfName').value,user:document.getElementById('sfUser').value,pass:document.getElementById('sfPass').value||"1234",dist:cur.dist,clinic:document.getElementById('sfClinic').value,role:document.getElementById('sfRole').value,active:true}; if(!s.name||!s.user) return alert("Name + Username required"); staff.push(s); log("Admin created staff "+s.user+" for "+s.dist); renderAll();}
 function resetPass(i){if(cur.role!=="DHMT") return alert("BLOCKED: Only Admin Officer can reset"); let np=prompt("New password for "+staff[i].user+":","1234"); if(np){staff[i].pass=np; log("Password reset for "+staff[i].user+" by Admin"); alert("✅ Password reset to: "+np); renderAll();}}
 function toggleStaff(i){if(cur.role!=="DHMT") return alert("BLOCKED"); staff[i].active=!staff[i].active; log((staff[i].active?"Activated ":"Deactivated ")+staff[i].user); renderAll();}
-function addOfficer(){if(cur.role!=="CMS") return alert("BLOCKED: Only CMS can add Authorizing Officers"); let o={name:document.getElementById('aoName').value,user:document.getElementById('aoUser').value,dist:document.getElementById('aoDist').value}; if(!o.name||!o.user) return alert("Officer name + username required"); officers.push(o); log("CMS added Authorizing Officer "+o.name); renderAll();}
+function addOfficer(){if(cur.role!=="CMS") return alert("BLOCKED: Only CMS can add Authorizing Officers"); let name=document.getElementById('aoName').value.trim(); let user=document.getElementById('aoUser').value.trim(); let dist=document.getElementById('aoDist').value; if(!name||!user) return alert("Officer name + username required"); if(dist!=="National - CMS") return alert("BLOCKED: Authorizing Officers are ONLY for National - CMS."); let exists=officers.find(o=>o.user===user)||staff.find(s=>s.user===user)||users[user]; if(exists) return alert("❌ BLOCKED: Username '"+user+"' already exists. Use a different username."); officers.push({name,user,dist}); users[user]={pass:"off123",role:"Officer",clinic:"ALL",dist:"National"}; log("CMS added Authorizing Officer "+name+" ("+user+") for National - CMS"); alert("✅ OA added: "+name+" ("+user+") - Starter password: off123 - They can change it to their preferred one."); renderAll();}
+function deleteOfficer(i){if(cur.role!=="CMS") return alert("BLOCKED: Only CMS can delete AOs"); let o=officers[i]; if(!confirm("Delete AO "+o.name+" ("+o.user+")?")) return; officers.splice(i,1); delete users[o.user]; log("CMS DELETED AO "+o.name+" ("+o.user+")"); alert("✅ Deleted AO: "+o.name); renderAll();}
+function forgotPass(){let u=prompt("Enter your Username to recover login:\nExample: cms, officer1, nurse@block8, admin@gaborone"); if(!u) return; recoverLogin(u.trim());}
+function recoverLogin(u){let found=null; if(users[u]) found={user:u,role:users[u].role}; let s=staff.find(x=>x.user===u); if(s) found={user:s.user,role:s.role}; if(!found) return alert("❌ Username '"+u+"' not found. Ask CMS or Admin Officer.");
+if(!cur){let np=prompt("✅ Verified. Enter NEW password for "+u+":"); if(!np) return; if(users[u]) users[u].pass=np; if(s) s.pass=np; if(officers.find(o=>o.user===u)) oaPass[u]=np; alert("✅ Password reset for "+u+". Login with your NEW password."); return;}
+if(cur.role==="CMS"||(cur.role==="DHMT"&&s&&s.dist===cur.dist)||cur.user===u){let np=prompt("Recover login for "+u+"\nEnter NEW password:"); if(!np) return; if(users[u]) users[u].pass=np; if(s) s.pass=np; oaPass[u]=np; log("Recovered login for "+u+" by "+cur.user); alert("✅ Recovered: "+u+"\nNew Password: "+np); renderAll();} else alert("❌ BLOCKED: Only CMS can recover OA logins. Only Admin Officer can recover staff in their own district.");}
+function changeOwnPassword(){if(!cur) return alert("Login first"); let oldP=prompt("Enter your CURRENT password for "+cur.user+":"); if(!oldP) return; let real=getPass(cur.user); if(oldP!==real) return alert("❌ Wrong current password. If you forgot it, use Forgot Password or ask CMS to recover it."); let np1=prompt("Enter your NEW preferred password:"); if(!np1) return; let np2=prompt("Confirm your NEW password:"); if(np1!==np2) return alert("❌ Passwords do not match."); if(users[cur.user]) users[cur.user].pass=np1; let s=staff.find(x=>x.user===cur.user); if(s) s.pass=np1; if(cur.role==="Officer") oaPass[cur.user]=np1; log("Changed own password for "+cur.user); alert("✅ Password changed! Use your new password next time.");}
 function closeDay(){if(cur.role!=="Nurse") return alert("BLOCKED: Only Nurse / Clinic can close Daily Dispensary");
 let o=parseInt(document.getElementById('dyOpen').value||0),dp=parseInt(document.getElementById('dyDisp').value||0),dm=parseInt(document.getElementById('dyDam').value||0); let c=o-dp-dm; daily.push({date:document.getElementById('dyDate').value,drug:document.getElementById('dyDrug').value,open:o,disp:dp,dam:dm,close:c}); log(`Closed Daily Dispensary ${document.getElementById('dyDrug').value}: Closing ${c} — LOCKED`); alert(`✅ Day Closed: Closing = ${c}. Tomorrow Opening = ${c}`); renderAll();}
 function exportAudit(){let csv="Date,Who,What\n"+audit.map(a=>`"${a.date}","${a.who}","${a.what}"`).join("\n"); let b=new Blob([csv],{type:"text/csv"}); let a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download="audit.csv"; a.click();}

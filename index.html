@@ -107,7 +107,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0A2540;c
 
 <div data-page="daily" class="hide"><div class="card"><h3>🩺 Live Dispense + Shift Handover — 24hr Clinic, NO Lock</h3><p id="dailyRule" class="small" style="font-weight:700;color:#991B1B"></p><p class="small">Clinic runs 24hrs — there is no “day ends”. <b>Opening = Auto = Current Stock Good</b> (includes overnight / same-day Receives). You only type <b>Dispensed + Damaged</b>. <b>Closing = Opening − Dispensed − Damaged = Stock Good</b>. Date = Today (Locked). Saving a shift does <b>NOT lock</b> — night shift can keep dispensing right after. Save recalculates itself from Live Log — it does NOT trust the boxes.</p>
 <p class="small" id="shiftInfo"></p>
-<div id="dailyForm"><p class="small">Date: <b id="dyDateLabel">Today</b> — Locked</p>
+<div id="dailyForm"><p class="small">Date: <b id="dyDateLabel">Today</b></p>
 <h4 style="margin:8px 0 4px">1️⃣ Live Dispense — To Patient Now</h4>
 <div class="flex"><input id="liveQty" type="number" placeholder="Live Qty to Patient"><input id="livePat" placeholder="Patient Folder No / Ref e.g. F-10234"><input id="liveDam" type="number" placeholder="Live Damaged (0 if none)"></div>
 <button class="btn green" onclick="doLiveDispense()">Dispense NOW → Stock Drops Instantly</button><p id="liveMsg" class="small"></p>
@@ -297,7 +297,6 @@ if(!drug) return alert("Select Drug from YOUR Stock dropdown first"); if(!qty) r
 st.good-=(qty+dam); st.dam+=dam; liveLog.unshift({time:new Date().toLocaleString(),ts:Date.now(),drug,qty,dam,pat:pat||"—",by:cur.user}); log(`LIVE DISPENSE ${qty} ${drug} at ${cur.clinic} to ${pat||"—"} + Damaged ${dam} — New Bal ${st.good} — Clinic still open`); document.getElementById('liveMsg').textContent=`✅ Dispensed ${qty} ${drug} — New balance: ${st.good} — Clinic NOT locked, keep dispensing.`; document.getElementById('liveQty').value=""; document.getElementById('livePat').value=""; renderAll(); autoOpening();}
 function closeDay(){if(cur.role!=="Nurse") return alert("BLOCKED: Only Nurse / Clinic can save a shift snapshot");
 let drug=document.getElementById('dyDrug').value; if(!drug) return alert("Select Drug from YOUR Stock dropdown first");
-// SELF-CALCULATING: Recalculate from Live Log — do NOT trust the input boxes
 let lastIdx=-1; for(let i=daily.length-1;i>=0;i--){ if(daily[i].drug===drug){ lastIdx=i; break; } }
 let lastTime=lastIdx>=0?(daily[lastIdx].timeStamp||0):0;
 let liveSince=liveLog.filter(l=>l.drug===drug && (l.ts||0)>lastTime);
